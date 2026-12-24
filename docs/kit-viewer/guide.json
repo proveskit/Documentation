@@ -1,23 +1,130 @@
 [
   {
-    "title": "Attach card brackets to the internal boards",
-    "body": "Screw two card brackets to each internal board with M2.5x5 pan head screws: usually the flight controller, the battery board and a payload board. On the battery board the brackets go on the component side, opposite the cells. Leave the screws snug but not tight. You square the brackets in the next step.",
-    "add": ["flight-controller", "mass-block", "battery-board", "card-brackets"],
-    "focus": ["card-brackets"],
-    "pose": { "flight-controller": [0, 0.35, 0], "battery-board": [0, -0.35, 0], "card-brackets": [0, -0.35, 0] },
-    "gap": "Only the battery board's card brackets are modeled. The flight controller is a placeholder shape, and the payload slot shows Electra's mass block.",
-    "docs": "../assembly_guide/ch_8_integration/"
+    "id": "prep",
+    "phase": "Prep",
+    "title": "Finish and test every board first",
+    "do": [
+      "Finish each bench job in the table. The 3D guide starts when all six are ready.",
+      "Break the tabs off every board."
+    ],
+    "tools": ["Soldering and test tools: Chapter 0 list", "Multimeter", "Calipers", "USB-C cable (older flight controllers: Micro-B)"],
+    "warnings": [
+      { "level": "caution", "text": "Wear gloves and work in a ventilated area when you solder." },
+      { "level": "caution", "text": "Test the solar board sensors before the cells go on. Rework heat damages the cells." }
+    ],
+    "table": {
+      "caption": "Bench jobs",
+      "columns": ["Part", "Ready when", "How"],
+      "rows": [
+        ["Flight controller", "The radio is on, and the board LED lights on USB", { "text": "V3 ch 1", "href": "../Assembly_Guide_V3/Chapter_1/" }],
+        ["Solar faces", "Sensors read, and each cell makes a voltage under light", { "text": "V3 ch 2", "href": "../Assembly_Guide_V3/Chapter_2/" }],
+        ["Foot switches", "The flight controller LED blinks at each click", { "text": "V3 ch 3", "href": "../Assembly_Guide_V3/Chapter_3/" }],
+        ["Battery board", "Both cell pairs read the same, about 7.2 V", { "text": "V3 ch 4", "href": "../Assembly_Guide_V3/Chapter_4/" }],
+        ["Antenna board", "Two 165 mm elements (437.4 MHz), and the burn resistor warms up in a burn of 15 s or less", { "text": "V3 ch 5", "href": "../Assembly_Guide_V3/Chapter_5/" }],
+        ["Frame and jig", "Each half measures about 99.77 mm, and the jig is printed", { "text": "Ch 6", "href": "../assembly_guide/ch_6_structure/" }]
+      ]
+    },
+    "figures": [
+      { "src": "figures/board-tabs.jpg", "kind": "Photo", "caption": "A battery board with one edge tab broken off and one still on." }
+    ],
+    "check": ["All six rows are ready.", "No board has a tab left on it."],
+    "add": [
+      "flight-controller", "battery-board", "card-brackets", "structure-front", "structure-back", "feet", "l-brackets",
+      "solar-x-plus", "solar-x-minus", "solar-y-plus", "solar-y-minus", "solar-z-minus", "antenna-board", "antenna-elements"
+    ],
+    "pose": {
+      "flight-controller": 1, "battery-board": 1, "card-brackets": 1, "structure-front": 1, "structure-back": 1, "feet": 1, "l-brackets": 1,
+      "solar-x-plus": 1, "solar-x-minus": 1, "solar-y-plus": 1, "solar-y-minus": 1, "solar-z-minus": 1, "antenna-board": 1, "antenna-elements": 1
+    },
+    "view": [1, 0.7, 1.3],
+    "docs": "../assembly_guide/ch_0_parts_tools/"
   },
   {
+    "id": "card-brackets",
+    "phase": "Structure",
+    "title": "Attach card brackets to the internal boards",
+    "do": [
+      "Screw two card brackets to each internal board: the flight controller, the battery board and any payload board.",
+      "On the battery board, put the brackets on the component side, opposite the cells.",
+      "Leave the screws snug, not tight. You square the brackets in the next step."
+    ],
+    "tools": ["T8 Torx driver"],
+    "fasteners": [
+      { "name": "Pan head screw, stainless", "size": "M2.5x5", "qty": "TBD (Michael)", "where": "Bracket to board" }
+    ],
+    "warnings": [
+      { "level": "warning", "text": "M2.5 torque limit: 0.59 N·m (5.22 in-lb)." }
+    ],
+    "figures": [
+      { "src": "figures/card-brackets.jpg", "kind": "Photo", "caption": "A flight controller with its two card brackets." }
+    ],
+    "check": ["Each board has two brackets.", "The brackets can still shift a little."],
+    "remove": [
+      "structure-front", "structure-back", "feet", "l-brackets",
+      "solar-x-plus", "solar-x-minus", "solar-y-plus", "solar-y-minus", "solar-z-minus", "antenna-board", "antenna-elements"
+    ],
+    "add": ["flight-controller", "mass-block", "battery-board", "card-brackets"],
+    "focus": ["card-brackets", "flight-controller"],
+    "pose": { "flight-controller": [0, 0.35, 0], "battery-board": [0, -0.35, 0], "card-brackets": [0, -0.35, 0] },
+    "marks": [
+      { "on": "flight-controller", "label": "Two brackets here too (not modeled)" }
+    ],
+    "gap": "The flight controller and payload brackets. The flight controller is a placeholder shape, and the payload slot shows Electra's mass block.",
+    "docs": "../assembly_guide/ch_8_integration/#2-card-brackets-battery-board"
+  },
+  {
+    "id": "square-brackets",
+    "phase": "Structure",
     "title": "Square the brackets in one frame half",
-    "body": "Loosen the board-to-bracket screws. Mount the board in one frame half so the frame pulls the brackets out to their full extent. Tighten the board-to-bracket screws, then take the board back out. Repeat for each board.",
+    "do": [
+      "Loosen the board-to-bracket screws.",
+      "Mount the board in one frame half, so the frame pulls the brackets out to their full extent.",
+      "Tighten the board-to-bracket screws, then take the board back out.",
+      "Repeat for each board."
+    ],
+    "tools": ["T8 Torx driver"],
+    "fasteners": [
+      { "name": "Pan head screw, stainless", "size": "M2.5x5", "qty": "TBD (Michael)", "where": "Bracket to frame, temporary" }
+    ],
+    "warnings": [
+      { "level": "warning", "text": "M2.5 torque limit: 0.59 N·m (5.22 in-lb)." }
+    ],
+    "check": ["Every board-to-bracket screw is tight.", "The frame half is empty again."],
     "add": ["structure-front"],
     "remove": ["flight-controller", "mass-block"],
     "view": [0.6, 0.5, 1]
   },
   {
+    "id": "feet",
+    "phase": "Structure",
     "title": "Install the feet",
-    "body": "Fit the feet to the frame with the M2 screws and lock nuts, nylon side of the nut facing into the satellite. Put the two feet with deployment switches on diagonally opposite corners. Fit the feet on both halves now. The second half joins in step 7.",
+    "do": [
+      "Seat the lock nuts in the pockets of each foot, with the nylon side facing into the satellite.",
+      "Put the feet with switches on diagonally opposite corners.",
+      "Press down on the top of the foot and press it against the frame while you drive the screws.",
+      "Fit the feet on both halves now. The second half joins later."
+    ],
+    "tools": ["Foot screw driver: TBD (Michael)", "Blue Loctite (flight units)"],
+    "fasteners": [
+      { "name": "Foot screw", "size": "TBD (Michael)", "qty": "TBD (Michael)", "where": "Foot to frame" },
+      { "name": "Lock nut, nylon insert", "size": "TBD (Michael)", "qty": "TBD (Michael)", "where": "Foot pocket" }
+    ],
+    "warnings": [
+      { "level": "warning", "text": "Foot screw torque: TBD (Michael). The 0.59 N·m limit is for M2.5 only." }
+    ],
+    "table": {
+      "caption": "Feet",
+      "columns": ["Item", "Qty"],
+      "rows": [
+        ["Feet, all types", "8"],
+        ["Feet with a switch", "TBD (Michael)"]
+      ]
+    },
+    "figures": [
+      { "src": "figures/foot-nuts.jpg", "kind": "Photo", "caption": "Lock nuts in the foot pockets. Left: with a switch. Right: without." },
+      { "src": "figures/foot-positions.jpg", "kind": "Photo", "caption": "Switch feet on diagonal corners, on an older kit with Foot 0 to 3 ports." }
+    ],
+    "check": ["Each foot sits flush on the frame.", "Each switch clicks when you press its plunger."],
     "add": [
       "V4_STRUCTURE_FEET_COMMON (2) <1>", "V4_STRUCTURE_FEET_COMMON (2) <3>",
       "No screw feet <1>", "No screw feet <4>",
@@ -26,31 +133,144 @@
     ],
     "remove": ["battery-board", "card-brackets"],
     "view": [0.8, -0.35, 1],
-    "gap": "The feet screws and lock nuts are not modeled."
+    "marks": [
+      { "on": "V4_STRUCTURE_FEET_COMMON (2) <1>", "label": "Foot screws + lock nuts: size TBD (Michael)" }
+    ],
+    "gap": "Confirmed foot screws and lock nuts. The model shows simplified ones, two per foot. Do not size parts from them.",
+    "docs": "../assembly_guide/ch_8_integration/#3-integrating-satellite-feet"
   },
   {
+    "id": "l-brackets",
+    "phase": "Structure",
     "title": "Install the L-brackets",
-    "body": "Screw the four L-brackets to the frame half with M2.5x5 button head screws. Button heads matter here: the solar faces sit on top of these screw heads. Drive screws into press-in nuts straight and level, and do not exceed 0.59 N·m.",
+    "do": [
+      "Screw the four L-brackets to the frame half.",
+      "Leave the screws loose enough to shift. You square the frame in the jig."
+    ],
+    "tools": ["Button head driver: TBD (Michael)"],
+    "fasteners": [
+      { "name": "Button head screw, stainless", "size": "M2.5x5", "qty": "TBD (Michael)", "where": "L-bracket to frame" }
+    ],
+    "warnings": [
+      { "level": "warning", "text": "Use button heads, not pan heads. The solar faces sit on top of these screws." },
+      { "level": "warning", "text": "M2.5 torque limit: 0.59 N·m (5.22 in-lb)." },
+      { "level": "caution", "text": "Drive screws straight and level into the press-in (PEM) nuts. If a nut pops out, use a lock nut and do not overtighten it." }
+    ],
+    "check": ["Four L-brackets are on, all with button heads.", "No press-in nut has popped out."],
     "add": ["l-brackets"],
-    "view": [0.6, 0.5, 1]
+    "view": [0.6, 0.5, 1],
+    "docs": "../assembly_guide/ch_8_integration/#a-initial-structure-assembly"
   },
   {
+    "id": "boards",
+    "phase": "Structure",
     "title": "Mount the boards in the frame half",
-    "body": "Screw each board's card brackets to the frame half at the height you want. The usual layout puts the flight controller at the top and the battery board at the bottom. A payload goes in the middle, or below the flight controller on standoffs.",
+    "do": [
+      "Screw each board's card brackets to the frame half at the height you want.",
+      "Usual layout: flight controller at the top, battery board at the bottom, payload in the middle or on standoffs below the flight controller."
+    ],
+    "tools": ["T8 Torx driver"],
+    "fasteners": [
+      { "name": "Pan head screw, stainless", "size": "M2.5x5", "qty": "TBD (Michael)", "where": "Card bracket to frame" }
+    ],
+    "warnings": [
+      { "level": "caution", "text": "Keep the two lowest holes at each corner free. They are for the feet." },
+      { "level": "warning", "text": "M2.5 torque limit: 0.59 N·m (5.22 in-lb)." }
+    ],
+    "check": ["Each board is level.", "The side cutouts of the battery board are clear for wires."],
     "add": ["flight-controller", "mass-block", "battery-board", "card-brackets"],
-    "view": [0.6, 0.5, 1]
+    "view": [0.6, 0.5, 1],
+    "gap": "The flight controller and payload brackets.",
+    "docs": "../assembly_guide/ch_8_integration/#2-card-brackets-battery-board"
   },
   {
+    "id": "thermal",
+    "phase": "Structure",
+    "optional": true,
+    "title": "Add the thermocouple and thermal blanket",
+    "do": [
+      "Glue the thermocouple to the side of one of the two middle cells.",
+      "Lay strips of double-sided Kapton tape along the cells, then press the blanket onto the tape.",
+      "Fold the ends of the blanket back against its outer side."
+    ],
+    "tools": ["Space-rated glue", "Double-sided Kapton tape"],
+    "warnings": [
+      { "level": "caution", "text": "The metal tip of the thermocouple must touch the cell casing." }
+    ],
+    "figures": [
+      { "src": "figures/thermocouple.jpg", "kind": "Photo", "caption": "Thermocouple on a middle cell." },
+      { "src": "figures/thermal-blanket.jpg", "kind": "Photo", "caption": "Blanket over the cells, ends folded back." }
+    ],
+    "check": ["The glue has cured.", "The thermocouple wire is free to reach the Z− face."],
+    "focus": ["battery-board"],
+    "view": [0.6, -0.8, 1],
+    "marks": [
+      { "on": "battery-board", "label": "Thermocouple + blanket on the cells (not modeled)" }
+    ],
+    "gap": "The thermocouple and the thermal blanket.",
+    "docs": "../assembly_guide/ch_8_integration/#b-applying-thermocouple"
+  },
+  {
+    "id": "harness",
+    "phase": "Wiring",
     "title": "Install and route the wire harnesses",
-    "body": "Plug the harnesses into the boards: face ports, foot switches, remove-before-flight, burn wire and the top cap. Route the wires through the cutouts at the sides of the boards so the solar faces can sit flush later.",
+    "do": [
+      "Plug each harness into its port on the internal boards. Match the silkscreen.",
+      "Route the wires through the cutouts at the sides of the battery board.",
+      "Leave the far ends loose. They connect after the frame is squared."
+    ],
+    "tools": ["Needle nose tweezers"],
+    "warnings": [
+      { "level": "caution", "text": "Wires outside the side cutouts stop the solar faces from sitting flush." },
+      { "level": "caution", "text": "915 MHz radio: remove one wire from the 12-position cable before you plug it in. See the full procedure." }
+    ],
+    "table": {
+      "caption": "Harnesses (Pico-Lock)",
+      "columns": ["Port", "Pins", "Far end"],
+      "rows": [
+        ["Face 0 to 3", "5", "Solar faces on the X and Y sides"],
+        ["Face 4", "5", "Z− solar face"],
+        ["Main Board", "12", "Flight controller"],
+        ["Foot 0 to 3", "2", "Foot switches"],
+        ["RBF Pin", "2", "Remove-before-flight switch, top cap"],
+        ["Burn Wire", "2", "Antenna board"],
+        ["Battery Heater", "2", "Battery heater"],
+        ["Direct Charge", "2", "TBD (Michael)"],
+        ["Wire routes and tie points", "", "TBD (Michael)"]
+      ]
+    },
+    "figures": [
+      { "src": "figures/harness.svg", "kind": "Schematic", "caption": "Which harness goes where. Not to scale. Lines are not wire routes." },
+      { "src": "figures/battery-ports.jpg", "kind": "Photo", "caption": "Port labels on a V2a battery board. In the V3 guide the faces and feet plug into the flight controller board instead." }
+    ],
+    "check": ["Each connector is latched.", "All wires sit inside the frame outline."],
     "focus": ["flight-controller", "mass-block", "battery-board"],
     "view": [0.6, 0.5, 1],
-    "gap": "The wire harnesses are not in the 3D model yet.",
+    "marks": [
+      { "on": "battery-board", "label": "Harnesses plug in on these boards (not modeled)" }
+    ],
+    "gap": "The wire harnesses.",
     "docs": "../assembly_guide/ch_8_integration/#5-cable-management"
   },
   {
+    "id": "second-half",
+    "phase": "Structure",
     "title": "Install the other frame half",
-    "body": "Bring in the second half, with its feet already fitted, and screw it to the L-brackets and the remaining card bracket holes. Leave the screws loose enough that the frame can still shift. You square it in the next step.",
+    "do": [
+      "Bring in the second half, with its feet already fitted.",
+      "Screw it to the L-brackets and to the remaining card bracket holes.",
+      "Leave the screws loose enough that the frame can still shift."
+    ],
+    "tools": ["T8 Torx driver", "Button head driver: TBD (Michael)"],
+    "fasteners": [
+      { "name": "Button head screw, stainless", "size": "M2.5x5", "qty": "TBD (Michael)", "where": "L-bracket to frame" },
+      { "name": "Pan head screw, stainless", "size": "M2.5x5", "qty": "TBD (Michael)", "where": "Card bracket to frame" }
+    ],
+    "warnings": [
+      { "level": "caution", "text": "Keep every wire clear of the seam as the halves close." },
+      { "level": "caution", "text": "Drive screws straight and level into the press-in (PEM) nuts." }
+    ],
+    "check": ["No wire is pinched.", "The frame still shifts by hand."],
     "add": [
       "structure-back",
       "V4_STRUCTURE_FEET_COMMON (2) <2>", "V4_STRUCTURE_FEET_COMMON (2) <4>",
@@ -59,38 +279,191 @@
       "Boss-Extrude1 <2>", "Boss-Extrude1 <4>",
       "fasteners"
     ],
-    "view": [1, 0.7, 1.3]
+    "view": [1, 0.7, 1.3],
+    "docs": "../assembly_guide/ch_8_integration/#a-initial-bracket-mounting"
   },
   {
+    "id": "jig",
+    "phase": "Structure",
     "title": "Square the frame in the assembly jig",
-    "body": "Slide the frame back and forth through the 3D printed jig until the rails measure 100 mm x 100 mm. Then, without taking it out of the jig, tighten every screw. For a flight unit, take each screw out in turn, dip it in blue Loctite and put it back.",
+    "do": [
+      "Slide the frame back and forth through the 3D printed jig until the rails measure 100 mm x 100 mm.",
+      "Keep the frame in the jig and tighten every screw.",
+      "Flight unit: take out one screw at a time, dip it in blue Loctite and put it back."
+    ],
+    "tools": ["Assembly jig, STL link: TBD (Michael)", "Calipers", "T8 Torx driver", "Button head driver: TBD (Michael)", "Blue Loctite (flight units)"],
+    "warnings": [
+      { "level": "warning", "text": "M2.5 torque limit: 0.59 N·m (5.22 in-lb)." },
+      { "level": "caution", "text": "If the frame does not fit the jig, loosen the frame screws and try again. Leave the foot screws alone." },
+      { "level": "caution", "text": "Take care with the L-bracket screws. Remove only one screw at a time." }
+    ],
+    "figures": [
+      { "src": "figures/jig.jpg", "kind": "Photo", "caption": "A frame standing in the 3D printed jig." }
+    ],
+    "check": ["The frame slides through the jig without force.", "Every frame screw is tight."],
     "focus": ["structure-front", "structure-back", "l-brackets", "feet"],
     "view": [0.15, 1, 0.25],
-    "gap": "The assembly jig is not in the 3D model yet.",
+    "marks": [
+      { "on": "structure-front", "label": "Jig wraps around the frame (not modeled)" }
+    ],
+    "gap": "The assembly jig.",
     "docs": "../assembly_guide/ch_8_integration/#4-squaring-the-satellite"
   },
   {
+    "id": "functional-test",
+    "phase": "Wiring",
     "title": "Connect the faces and run a functional test",
-    "body": "Plug the remaining boards into the far ends of the harnesses: the four XY solar faces, the Z− face and the antenna board on top. With everything connected but not yet screwed down, power up and run the functional test.",
+    "do": [
+      "Find each face's direction with the axis diagram on the antenna board.",
+      "Plug in the four XY solar faces, the Z− face and the antenna board. Do not screw them down.",
+      "Stand the kit so that no foot switch is pressed.",
+      "Connect USB-C to FC USB on the antenna board, pull the RBF jumper, and start the ground software (GDS)."
+    ],
+    "tools": ["USB-C data cable", "Computer with the GDS", "Multimeter"],
+    "warnings": [
+      { "level": "warning", "text": "Fit both antennas before you power on. The radio must never transmit without them." },
+      { "level": "caution", "text": "Put the RBF jumper in and disconnect the batteries before you unplug a solar face." },
+      { "level": "caution", "text": "No serial port? Probe the 3.3 V pin and check that no foot switch is pressed." }
+    ],
+    "table": {
+      "caption": "Face ports",
+      "columns": ["Port", "Face"],
+      "rows": [
+        ["Face 0", "TBD (Michael)"],
+        ["Face 1", "TBD (Michael)"],
+        ["Face 2", "TBD (Michael)"],
+        ["Face 3", "TBD (Michael)"],
+        ["Face 4", "Z−"]
+      ]
+    },
+    "figures": [
+      { "src": "figures/orientation.jpg", "kind": "Photo", "caption": "The axis diagram, right of center on an older top cap." }
+    ],
+    "check": [
+      "A serial port appears on the computer.",
+      "The GDS Channels tab shows battery voltage, face temperatures and light levels."
+    ],
     "add": ["solar-x-plus", "solar-x-minus", "solar-y-plus", "solar-y-minus", "solar-z-minus", "antenna-board", "antenna-elements"],
     "pose": {
       "solar-x-plus": 0.8, "solar-x-minus": 0.8, "solar-y-plus": 0.8, "solar-y-minus": 0.8,
       "solar-z-minus": 0.8, "antenna-board": 0.8, "antenna-elements": 0.8
     },
     "view": [1, 0.7, 1.3],
-    "docs": "../assembly_guide/ch_7_testing/"
+    "marks": [
+      { "on": "solar-z-minus", "label": "Harness to port Face 4 (not modeled)" }
+    ],
+    "gap": "The wire harnesses.",
+    "docs": "../quick_start/paths/full-kit/#1-power-on-and-listen"
   },
   {
+    "id": "z-faces",
+    "phase": "Close out",
     "title": "Close out with the Z boards",
-    "body": "Screw on the Z boards first: the Z− solar face at the bottom and the antenna board on top. They hold the frame in its square shape while you fit the sides.",
+    "do": [
+      "If you fitted a thermocouple, screw its wires into the terminal on the Z− face.",
+      "Screw on the Z− solar face at the bottom.",
+      "Screw on the antenna board at the top. The two Z boards hold the frame square while you fit the sides."
+    ],
+    "tools": ["T8 Torx driver", "Screwdriver for the thermocouple terminal"],
+    "fasteners": [
+      { "name": "Pan head screw, stainless", "size": "M2.5x5", "qty": "TBD (Michael)", "where": "Z− face to frame" },
+      { "name": "Antenna board screw", "size": "TBD (Michael)", "qty": "4", "where": "Antenna board to frame" }
+    ],
+    "warnings": [
+      { "level": "warning", "text": "M2.5 torque limit: 0.59 N·m (5.22 in-lb)." }
+    ],
+    "table": {
+      "caption": "Thermocouple terminal, Z− face",
+      "columns": ["Wire", "Pad"],
+      "rows": [
+        ["Yellow", "Square"],
+        ["Red", "Round"]
+      ]
+    },
+    "figures": [
+      { "src": "figures/thermocouple-terminal.jpg", "kind": "Photo", "caption": "Inner side of the Z− face: Face 4 connector and thermocouple terminal." }
+    ],
+    "check": ["Both Z boards sit flush.", "The Face 4 connector is latched.", "All four side harnesses hang free outside the frame."],
     "focus": ["solar-z-minus", "antenna-board", "antenna-elements"],
     "pose": { "solar-x-plus": 0.8, "solar-x-minus": 0.8, "solar-y-plus": 0.8, "solar-y-minus": 0.8 },
-    "view": [1, 0.7, 1.3]
+    "view": [1, 0.7, 1.3],
+    "docs": "../assembly_guide/ch_8_integration/#6-integrating-solar-faces-top-cap"
   },
   {
+    "id": "xy-faces",
+    "phase": "Close out",
     "title": "Close out with the XY boards",
-    "body": "Screw the four XY solar faces onto the sides with M2.5x5 screws. The kit is assembled.",
+    "do": [
+      "Tuck each harness into the side cutouts.",
+      "Screw the four XY solar faces onto the sides."
+    ],
+    "tools": ["Face screw driver: TBD (Michael)"],
+    "fasteners": [
+      { "name": "Face screw, stainless, head type TBD (Michael)", "size": "M2.5x5", "qty": "TBD (Michael)", "where": "XY face to frame" }
+    ],
+    "warnings": [
+      { "level": "warning", "text": "M2.5 torque limit: 0.59 N·m (5.22 in-lb)." },
+      { "level": "caution", "text": "A face that rocks is sitting on a wire or on a pan head screw. Take it off and look." }
+    ],
+    "check": ["All four faces sit flat.", "No wire shows at an edge."],
     "focus": ["solar-x-plus", "solar-x-minus", "solar-y-plus", "solar-y-minus"],
-    "view": [1, 0.7, 1.3]
+    "view": [1, 0.7, 1.3],
+    "docs": "../assembly_guide/ch_8_integration/#a-solar-faces"
+  },
+  {
+    "id": "tie-down",
+    "phase": "Close out",
+    "title": "Tie down the antennas",
+    "do": [
+      "Fold both antennas around the kit.",
+      "Tie the line to the end of one antenna.",
+      "Lead it over the antenna board and loop it once around the burn resistor.",
+      "Tie the other end to the end of the second antenna."
+    ],
+    "tools": ["Berkley FireLine fishing line, length and rating: TBD (Michael)", "Scissors"],
+    "warnings": [
+      { "level": "caution", "text": "The antennas are spring steel. Hold them until both knots are tied." },
+      { "level": "caution", "text": "Keep the line out of the gaps between solar cells." }
+    ],
+    "figures": [
+      { "src": "figures/tie-down.svg", "kind": "Schematic", "caption": "Line path across the burn resistor. Not to scale." },
+      { "src": "figures/tie-down.jpg", "kind": "Photo", "caption": "Antennas tied down on an older kit with a nichrome burn wire." }
+    ],
+    "check": ["The line touches the burn resistor.", "Both antennas stay folded when you let go."],
+    "focus": ["antenna-board", "antenna-elements"],
+    "view": [0.7, 1, 1],
+    "marks": [
+      { "on": "antenna-board", "label": "The tie-down line runs across this board (not modeled)" }
+    ],
+    "gap": "The tie-down line and the burn resistor loop.",
+    "docs": "../assembly_guide/ch_8_integration/#7-final-steps"
+  },
+  {
+    "id": "final-check",
+    "phase": "Close out",
+    "title": "Run the final jig and electronics checks",
+    "do": [
+      "Slide the finished kit through the jig once more.",
+      "Repeat the functional test with everything screwed down.",
+      "Put the RBF jumper back in. The kit is assembled."
+    ],
+    "tools": ["Assembly jig, STL link: TBD (Michael)", "USB-C data cable", "Computer with the GDS"],
+    "warnings": [
+      { "level": "warning", "text": "Do not run a burn test now. It cuts the tie-down line." }
+    ],
+    "table": {
+      "caption": "Next, for a flight unit",
+      "columns": ["Test", "What it shows"],
+      "rows": [
+        ["Random vibration", "Survives launch. Ask your flight provider for levels"],
+        ["Long range radio", "Heard from more than 50 km away"],
+        ["Thermal vacuum", "Works in vacuum and at temperature extremes"]
+      ]
+    },
+    "check": ["The kit slides through the jig without force.", "Telemetry matches the first functional test."],
+    "focus": ["structure-front", "structure-back", "feet", "solar-x-plus", "solar-x-minus", "solar-y-plus", "solar-y-minus", "solar-z-minus", "antenna-board", "antenna-elements"],
+    "view": [1, 0.7, 1.3],
+    "gap": "The assembly jig.",
+    "docs": "../assembly_guide/ch_9_final_tests/"
   }
 ]

@@ -1,5 +1,8 @@
 # Chapter 5: Antennas Attachment
 
+!!! info "Printable backup"
+    The [3D build guide](../kit-viewer/index.md) is the main guide. This chapter is bench work for the step [Finish and test every board first](../kit-viewer/viewer.html?step=prep).
+
 1. **Cutting and Drilling the Antenna**
    a. Using a Milwaukee 6ft keychain measuring tape, completely pull out the tape measure from the keychain.
    b. Cut the measuring tape into 180mm lengths using a pair of scissors. These will need to be shortened down to a size correlated to the radio frequency. For example, the antenna lengths need to be 165mm to broadcast in the 437.4MHz range. Only 2 lengths are necessary for the satellite; however, it’s best to use all of it in case there is a mistake. If you are interested in broadcasting in other frequencies, use a dipole antenna calculator to find out the proper element length for your desired frequency.

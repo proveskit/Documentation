@@ -1,5 +1,8 @@
 # Chapter 8: Integration Procedure
 
+!!! info "Printable backup"
+    The [3D build guide](../kit-viewer/index.md) is the main guide. This chapter covers the steps from [Attach card brackets to the internal boards](../kit-viewer/viewer.html?step=card-brackets) to [Tie down the antennas](../kit-viewer/viewer.html?step=tie-down).
+
 ## 1) Building the Cube
 ### a. Initial Structure Assembly
   - **i.** For this part of the integration, you will need two Main “U” halves, four small L-shaped brackets, and stainless steel 5mm long M2.5 Button Head fasteners. 

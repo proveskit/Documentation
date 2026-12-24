@@ -1,5 +1,8 @@
 # Chapter 3: Solar Assembly
 
+!!! info "Printable backup"
+    The [3D build guide](../kit-viewer/index.md) is the main guide. This chapter is bench work for the step [Finish and test every board first](../kit-viewer/viewer.html?step=prep).
+
 Before continuing it is important to note that gloves should be worn prior to applying solder paste to avoid ingestion of a lead-based material.
 
 ## XY Faces

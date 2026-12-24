@@ -1,5 +1,8 @@
 # Solar Board Testing
 
+!!! info "Printable backup"
+    The [3D build guide](../../kit-viewer/index.md) is the main guide. This chapter is bench work for the step [Finish and test every board first](../../kit-viewer/viewer.html?step=prep).
+
 To test the solar panels on the satellite, a voltmeter is used to measure the voltage across all the cells. Each board that houses the six solar cells has two bare metal pads, one labeled VSOLAR and the other labeled GND. The testing steps are as follows:
 
 1. Bring the Solar board into direct sunlight.

@@ -1,9 +1,11 @@
 // Fails when docs/kit-viewer/parts.json names a node that kit.glb lacks,
-// when two parts claim the same node, or when a guide.json step names a
-// part or node that does not exist.
+// when two parts claim the same node, when a guide.json step is incomplete or
+// names a part, node or figure that does not exist, or when a docs page links
+// to a guide step that does not exist.
 //
 //   node check_kit_parts.mjs [kit.glb] [parts.json] [guide.json]
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
@@ -35,11 +37,29 @@ for (const part of parts) {
 }
 
 const guide = JSON.parse(readFileSync(guidePath, 'utf8'));
+const guideDir = dirname(guidePath);
+const stepIds = new Set();
 guide.forEach((step, i) => {
   const where = `guide step ${i + 1}`;
-  if (!step.title || !step.body) errors.push(`${where}: needs a title and a body`);
+  for (const key of ['id', 'phase', 'title', 'do', 'check']) {
+    if (!step[key]?.length) errors.push(`${where}: needs ${key}`);
+  }
+  if (stepIds.has(step.id)) errors.push(`${where}: duplicate step id "${step.id}"`);
+  stepIds.add(step.id);
+  for (const f of step.fasteners ?? []) {
+    if (!f.name || !f.size || !f.qty || !f.where) errors.push(`${where}: fastener "${f.name}" needs name, size, qty and where; write TBD (Michael) for an unknown`);
+  }
+  for (const w of step.warnings ?? []) {
+    if (!['warning', 'caution'].includes(w.level) || !w.text) errors.push(`${where}: a warning needs text and a level of warning or caution`);
+  }
+  for (const r of step.table?.rows ?? []) {
+    if (r.length !== step.table.columns.length) errors.push(`${where}: table row "${r[0]}" does not match its columns`);
+  }
+  for (const f of step.figures ?? []) {
+    if (!f.kind || !f.caption || !existsSync(join(guideDir, f.src))) errors.push(`${where}: figure "${f.src}" needs a kind, a caption and a file`);
+  }
   if (!(step.focus ?? step.add)?.length) errors.push(`${where}: nothing to focus; give it add or focus`);
-  const refs = [...(step.add ?? []), ...(step.remove ?? []), ...(step.focus ?? []), ...Object.keys(step.pose ?? {})];
+  const refs = [...(step.add ?? []), ...(step.remove ?? []), ...(step.focus ?? []), ...Object.keys(step.pose ?? {}), ...(step.marks ?? []).map((m) => m.on)];
   for (const ref of refs) {
     if (!ids.has(ref) && !nodeNames.has(ref)) errors.push(`${where}: "${ref}" is neither a part id nor a node`);
   }
@@ -49,8 +69,17 @@ guide.forEach((step, i) => {
   if (step.view && step.view.length !== 3) errors.push(`${where}: view must be [x, y, z]`);
 });
 
-const unclaimed = gltf.nodes.filter((n) => n.mesh !== undefined && !owner.has(n.name)).map((n) => n.name);
-console.log(`${guide.length} guide steps; ${parts.length} parts cover ${owner.size} of ${nodeNames.size} nodes; ${unclaimed.length} mesh nodes unannotated`);
+let stepLinks = 0;
+const docsDir = here('../../docs/');
+for (const page of readdirSync(docsDir, { recursive: true }).filter((f) => f.endsWith('.md'))) {
+  for (const [, step] of readFileSync(join(docsDir, page), 'utf8').matchAll(/viewer\.html\?step=([\w-]+)/g)) {
+    stepLinks += 1;
+    if (!stepIds.has(step) && !(Number(step) >= 1 && Number(step) <= guide.length)) errors.push(`${page}: links to unknown guide step "${step}"`);
+  }
+}
+
+const unclaimed =gltf.nodes.filter((n) => n.mesh !== undefined && !owner.has(n.name)).map((n) => n.name);
+console.log(`${guide.length} guide steps, ${stepLinks} docs links to them; ${parts.length} parts cover ${owner.size} of ${nodeNames.size} nodes; ${unclaimed.length} mesh nodes unannotated`);
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);

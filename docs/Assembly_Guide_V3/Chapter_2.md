@@ -1,4 +1,8 @@
 # Chapter 2: Face Assembly 
+
+!!! info "Printable backup"
+    The [3D build guide](../kit-viewer/index.md) is the main guide. This chapter is bench work for the step [Finish and test every board first](../kit-viewer/viewer.html?step=prep).
+
 In this chapter the user will learn the steps to assemble the faces. There are 4 solar boards that go to the side of the satellite and a Z-board that goes on the bottom of the satellite. The antenna board goes on the top.
 
 !!! Warning

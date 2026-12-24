@@ -1,5 +1,8 @@
 # Chapter 5: Antenna Board
 
+!!! info "Printable backup"
+    The [3D build guide](../kit-viewer/index.md) is the main guide. This chapter is bench work for the step [Finish and test every board first](../kit-viewer/viewer.html?step=prep).
+
 ## Cutting and Drilling the Antenna
 
 **1.** Pull out the tape measure from a Milwaukee 6ft keychain measuring tape.

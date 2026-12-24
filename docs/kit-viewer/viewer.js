@@ -231,10 +231,9 @@ setExplode(0);
 // while their part stays selected and the camera is on the marked face.
 scene.updateMatrixWorld(true);
 const markLayer = $('marks');
-const marks = parts.flatMap((part) => (part.pieces.length ? part.marks ?? [] : []).map((mark) => {
-  const piece = part.pieces[0];
+const pinMark = (piece, at, text) => {
   const anchor = new THREE.Object3D();
-  anchor.position.copy(piece.object.worldToLocal(new THREE.Vector3(...mark.at)));
+  anchor.position.copy(piece.object.worldToLocal(at.clone()));
   piece.object.add(anchor);
   const el = document.createElement('div');
   el.className = 'mark';
@@ -243,11 +242,17 @@ const marks = parts.flatMap((part) => (part.pieces.length ? part.marks ?? [] : [
   dot.className = 'mark-dot';
   const label = document.createElement('span');
   label.className = 'mark-label';
-  label.textContent = mark.label;
+  label.textContent = text;
   el.append(dot, label);
   markLayer.append(el);
-  return { id: mark.id, part, anchor, el, normal: mark.normal ? new THREE.Vector3(...mark.normal) : null };
-}));
+  return { anchor, el };
+};
+const marks = parts.flatMap((part) => (part.pieces.length ? part.marks ?? [] : []).map((mark) => ({
+  ...pinMark(part.pieces[0], new THREE.Vector3(...mark.at), mark.label),
+  id: mark.id,
+  part,
+  normal: mark.normal ? new THREE.Vector3(...mark.normal) : null,
+})));
 const markPos = new THREE.Vector3();
 const markEye = new THREE.Vector3();
 // The marks a deep link asked for. Selecting anything else, or nothing, drops them.
@@ -260,8 +265,8 @@ const dropMarks = () => {
   history.replaceState(null, '', url);
 };
 const placeMarks = () => {
-  for (const m of marks) {
-    let show = shownMarks.has(m) && selected === m.part;
+  for (const m of [...marks, ...stepMarks]) {
+    let show = m.stage ? m.stage === stage && !selected : shownMarks.has(m) && selected === m.part;
     if (show) {
       m.anchor.getWorldPosition(markPos);
       if (m.normal) show = markEye.subVectors(camera.position, markPos).dot(m.normal) > 0;
@@ -271,7 +276,9 @@ const placeMarks = () => {
     markPos.project(camera);
     const x = (markPos.x * 0.5 + 0.5) * canvas.clientWidth;
     const y = (-markPos.y * 0.5 + 0.5) * canvas.clientHeight;
-    m.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translateY(-50%)`;
+    const flip = x + m.el.offsetWidth > canvas.clientWidth;
+    m.el.classList.toggle('flip', flip);
+    m.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(${flip ? '-100%' : 0}, -50%)`;
   }
 };
 const marksBox = (list) => {
@@ -628,6 +635,17 @@ const stages = [];
 }
 const assembled = { shown: new Set(pieces), pose: new Map() };
 
+// Step marks name what the CAD lacks or gets only roughly right. Nobody has measured those
+// spots, so a mark sits at the centre of the part it is on.
+const stepMarks = stages.flatMap((s) => (s.step.marks ?? []).map((mark) => {
+  const members = resolve(mark.on);
+  const box = new THREE.Box3();
+  members.forEach((p) => box.expandByObject(p.object));
+  const pin = pinMark(members[0], box.getCenter(new THREE.Vector3()), mark.label);
+  pin.el.classList.add('approx');
+  return { ...pin, stage: s };
+}));
+
 const sceneBox = (scene, members) => {
   const box = new THREE.Box3();
   for (const p of members) {
@@ -687,16 +705,45 @@ const setStepParam = (n) => {
   history.replaceState(null, '', url);
 };
 
+// guide.json marks a fact no source settles with this text, and the panel makes it stand out.
+const TBD = 'TBD (Michael)';
+const node = (tag, className, ...children) => {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  el.append(...children);
+  return el;
+};
+const rich = (text) => text.split(TBD).flatMap((s, i) => (i ? [node('mark', 'tbd', TBD), s] : [s]));
+const link = (href, text) => Object.assign(node('a', 'docs-link', text), { href, target: '_top' });
+const section = (title, content) => node('section', '', node('h4', '', title), content);
+const listOf = (tag, className, items) => node(tag, className, ...items.map((t) => node('li', '', ...rich(t))));
+const tableOf = (columns, rows) => node('table', '',
+  node('thead', '', node('tr', '', ...columns.map((c) => node('th', '', c)))),
+  node('tbody', '', ...rows.map((row) => node('tr', '', ...row.map((c) => node('td', '', ...(c.href ? [link(c.href, c.text)] : rich(c))))))));
+const figureOf = ({ src, kind, caption }) => {
+  const img = Object.assign(new Image(), { src, alt: caption });
+  const zoom = Object.assign(node('a', '', img), { href: src, target: '_blank' });
+  return node('figure', '', zoom, node('figcaption', '', node('b', '', kind), ` ${caption}`));
+};
+const stepContent = (step) => [
+  ...(step.warnings ?? []).map((w) => node('p', `callout ${w.level}`, node('b', '', w.level), node('span', '', ...rich(w.text)))),
+  listOf('ol', 'do', step.do),
+  step.tools && section('Tools', listOf('ul', 'chips', step.tools)),
+  step.fasteners && section('Fasteners', tableOf(['Fastener', 'Size', 'Qty', 'Where'], step.fasteners.map((f) => [f.name, f.size, f.qty, f.where]))),
+  step.table && section(step.table.caption, tableOf(step.table.columns, step.table.rows)),
+  step.figures && node('div', 'figures', ...step.figures.map(figureOf)),
+  step.gap && node('p', 'gap', step.gap),
+  section('Check before moving on', listOf('ul', 'check', step.check)),
+].filter(Boolean);
+
 const goTo = (n) => {
   stage = stages[clamp(n, 0, stages.length - 1)];
   const { step, index } = stage;
   document.documentElement.dataset.guide = '';
   guideToggle.setAttribute('aria-pressed', 'true');
-  $('guide-count').textContent = `Step ${index + 1} of ${stages.length}`;
+  $('guide-count').textContent = `Step ${index + 1} of ${stages.length} · ${step.phase}${step.optional ? ' · Optional' : ''}`;
   $('guide-title').textContent = step.title;
-  $('guide-body').textContent = step.body;
-  $('guide-gap').hidden = !step.gap;
-  $('guide-gap').textContent = step.gap ?? '';
+  $('guide-content').replaceChildren(...stepContent(step));
   const docs = $('guide-docs');
   docs.hidden = !step.docs;
   if (step.docs) docs.href = step.docs;
@@ -747,7 +794,8 @@ controls.maxDistance = kitRadius * 12;
 const params = new URLSearchParams(location.search);
 setExplode(clamp(Number(params.get('explode')) || 0, 0, 1));
 const deepLinked = parts.find((p) => p.id === params.get('part'));
-const deepStep = Number(params.get('step'));
+// ?step= takes a step number or a step id. The docs link by id, so inserting a step breaks no link.
+const deepStep = Number(params.get('step')) || stages.findIndex((s) => s.step.id === params.get('step')) + 1;
 // ?mark=boot-select,reset zooms to those marks on the deep-linked part instead of the whole part.
 const deepMarks = marks.filter((m) => m.part === deepLinked && (params.get('mark') ?? '').split(',').includes(m.id));
 if (deepStep) goTo(deepStep - 1);

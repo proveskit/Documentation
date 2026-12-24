@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "build-glb": "node build_kit_glb.mjs",
-    "check": "node check_kit_parts.mjs"
+    "build-printable": "node build_printable.mjs",
+    "check": "node check_kit_parts.mjs && node build_printable.mjs --check"
   },
   "devDependencies": {
     "@gltf-transform/core": "4.5.1",
