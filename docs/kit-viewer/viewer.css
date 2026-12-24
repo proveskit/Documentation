@@ -385,6 +385,14 @@ button.link:hover { background: transparent; text-decoration: underline; }
   white-space: nowrap;
 }
 
+/* Near the right edge the label goes to the left of its dot. */
+.mark.flip { flex-direction: row-reverse; }
+.mark.flip .mark-dot { margin: 0 -7px 0 0; }
+
+/* A step mark stands for something the model lacks, so it looks unlike a mark on a real spot. */
+.mark.approx .mark-dot { border-style: dashed; border-width: 2px; }
+.mark.approx .mark-label { background: var(--bg); color: var(--text); border: 1px dashed var(--accent); }
+
 .status {
   position: absolute;
   inset: 0;
@@ -507,8 +515,8 @@ button.link:hover { background: transparent; text-decoration: underline; }
   .guide {
     left: 12px;
     bottom: 12px;
-    width: 340px;
-    max-height: calc(100% - 88px);
+    width: 380px;
+    max-height: calc(100% - 76px);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -534,7 +542,70 @@ button.link:hover { background: transparent; text-decoration: underline; }
 
 .guide p { margin: 0 0 8px; }
 
-#guide-body { color: color-mix(in srgb, var(--text) 85%, transparent); }
+.guide h4 {
+  margin: 12px 0 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.guide ol, .guide ul { margin: 0 0 8px; padding-left: 20px; }
+.guide li { margin: 0 0 4px; }
+
+.guide .chips { display: flex; flex-wrap: wrap; gap: 4px; padding: 0; list-style: none; }
+.guide .chips li { margin: 0; padding: 2px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; }
+
+.guide .check { padding: 0; list-style: none; }
+.guide .check li { position: relative; padding-left: 22px; }
+.guide .check li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 3px;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--accent);
+  border-radius: 3px;
+}
+
+.guide table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.guide th, .guide td { padding: 4px 6px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+.guide th { background: color-mix(in srgb, var(--text) 6%, transparent); font-weight: 600; }
+
+.tbd {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: #ffe082;
+  color: #3b2a00;
+  font-weight: 600;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.guide .callout {
+  --tone: #b26a00;
+  display: flex;
+  gap: 8px;
+  margin: 0 0 6px;
+  padding: 5px 10px;
+  border-left: 3px solid var(--tone);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+  font-size: 12px;
+}
+
+.guide .callout.warning { --tone: #d32f2f; }
+.callout b { flex: 0 0 56px; font-size: 10px; line-height: 17px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+.figures { display: grid; gap: 8px; margin: 12px 0 8px; }
+.figures figure { margin: 0; }
+.figures img { display: block; width: 100%; max-height: 220px; object-fit: contain; border-radius: 6px; background: #fff; }
+.figures figcaption { margin-top: 3px; font-size: 12px; color: var(--muted); }
+.figures b { color: var(--text); }
+
+.guide .guide-links { display: flex; gap: 16px; }
 
 .gap {
   padding: 6px 10px;
@@ -545,7 +616,7 @@ button.link:hover { background: transparent; text-decoration: underline; }
 }
 
 .gap::before { content: "Not in the model: "; font-weight: 600; color: var(--text); }
-.gap[hidden], .docs-link[hidden] { display: none; }
+.docs-link[hidden] { display: none; }
 
 .docs-link {
   display: inline-block;
@@ -594,7 +665,7 @@ button.link:hover { background: transparent; text-decoration: underline; }
 }
 
 .dot {
-  width: 14px;
+  width: 12px;
   height: 20px;
   padding: 0;
   border: 0;
@@ -617,7 +688,8 @@ button.link:hover { background: transparent; text-decoration: underline; }
 
 @media (max-width: 800px) {
   .guide { padding-top: 10px; }
-  .dot { width: 12px; }
+  .guide.sheet { max-height: 52%; }
+  .mark.approx .mark-label { max-width: 150px; font-size: 11px; line-height: 1.25; white-space: normal; }
 }
 
 @media (pointer: coarse) {

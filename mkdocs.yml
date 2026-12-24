@@ -84,7 +84,6 @@ nav: # Setting up the navigation. The below list will be tabs on left panel
     - Overview: overview/overview.md
     - Design Philosophy: overview/design_philosophy.md
     - Kit Elements: overview/kit_elements.md
-    - Interactive 3D Kit: kit-viewer/index.md
     - The Pleiades Five: overview/the_pleiades_five.md
   - Quick Start Guide: # Quick start guide 
     - Introduction: quick_start/index.md
@@ -109,23 +108,26 @@ nav: # Setting up the navigation. The below list will be tabs on left panel
       - REPL Function Test: quick_start/dev-guides/dev-guide-repl-function-tests.md
     - fprime-proves Tutorial: quick_start/fprime-proves_tutorial.md
   - Assembly Guide:
-    - Introduction: assembly_guide/introduction.md
-    - "Chapter 0: Parts and Tools": assembly_guide/ch_0_parts_tools.md
-    - "Chapter 1: Battery Board Preintegration": assembly_guide/ch_1_eps.md
-    - "Chapter 2: Feet and Heater Assembly Preintegration": assembly_guide/ch_2_feet.md
-    - "Chapter 3: Solar Boards Preintegration": assembly_guide/ch_3_solar.md
-    - "Chapter 4: Flight Controller Board Preintegration": assembly_guide/ch_4_fc.md
-    - "Chapter 5: Antenna Preintegration": assembly_guide/ch_5_antenna.md
-    - "Chapter 6: Structure Preintegration": assembly_guide/ch_6_structure.md
-    - "Chapter 7: Preintegration Testing Overview":
-      - "Preintegration Testing Index": assembly_guide/ch_7_testing/index.md
-      - "Solar Board Testing": assembly_guide/ch_7_testing/solar_board_testing.md
-      - "Battery Board Testing": assembly_guide/ch_7_testing/battery_board_testing.md
-      - "Flight Controller Testing": assembly_guide/ch_7_testing/flight_computer_testing.md
-      - "FlatSat Testing": assembly_guide/ch_7_testing/flatsat_testing.md
-    - "Chapter 8: Integration Procedure": assembly_guide/ch_8_integration.md
-    - "Chapter 9: Final Tests": assembly_guide/ch_9_final_tests.md
     - assembly_guide/index.md
+    - 3D Build Guide: kit-viewer/index.md
+    - Printable Build Guide: kit-viewer/printable.md
+    - Written Backup:
+      - Introduction: assembly_guide/introduction.md
+      - "Chapter 0: Parts and Tools": assembly_guide/ch_0_parts_tools.md
+      - "Chapter 1: Battery Board Preintegration": assembly_guide/ch_1_eps.md
+      - "Chapter 2: Feet and Heater Assembly Preintegration": assembly_guide/ch_2_feet.md
+      - "Chapter 3: Solar Boards Preintegration": assembly_guide/ch_3_solar.md
+      - "Chapter 4: Flight Controller Board Preintegration": assembly_guide/ch_4_fc.md
+      - "Chapter 5: Antenna Preintegration": assembly_guide/ch_5_antenna.md
+      - "Chapter 6: Structure Preintegration": assembly_guide/ch_6_structure.md
+      - "Chapter 7: Preintegration Testing Overview":
+        - "Preintegration Testing Index": assembly_guide/ch_7_testing/index.md
+        - "Solar Board Testing": assembly_guide/ch_7_testing/solar_board_testing.md
+        - "Battery Board Testing": assembly_guide/ch_7_testing/battery_board_testing.md
+        - "Flight Controller Testing": assembly_guide/ch_7_testing/flight_computer_testing.md
+        - "FlatSat Testing": assembly_guide/ch_7_testing/flatsat_testing.md
+      - "Chapter 8: Integration Procedure": assembly_guide/ch_8_integration.md
+      - "Chapter 9: Final Tests": assembly_guide/ch_9_final_tests.md
   - Assembly Guide v1.5:
     - "Chapter 0: Parts and Tools": Assembly_Guide_V2/Chapter_0.md
     - "Chapter 1: Battery Board Preintegration": Assembly_Guide_V2/Chapter_1.md
@@ -185,6 +187,9 @@ nav: # Setting up the navigation. The below list will be tabs on left panel
     - Programatic:
       - core_documentation/programatic/index.md
   - Publications: publications.md
+
+extra_css:
+  - kit-viewer/printable.css
 
 extra:
   social:

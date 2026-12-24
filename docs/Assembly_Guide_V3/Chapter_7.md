@@ -1,5 +1,8 @@
 # Chapter 7: Final Check and Tests
 
+!!! info "Printable backup"
+    The [3D build guide](../kit-viewer/index.md) is the main guide. This chapter covers the steps [Connect the faces and run a functional test](../kit-viewer/viewer.html?step=functional-test) and [Run the final jig and electronics checks](../kit-viewer/viewer.html?step=final-check).
+
 ## Final Check for Electronics
 The final check for the electronics in the integration process involves running the same flat sat test code to ensure everything is communicating with each other when stacked in the satellite. For guidance on how to do these tests, refer to the [quick start guide](../quick_start/proves_quick_start.md), particularly how to use Tabby.
 

@@ -1,3 +1,6 @@
+!!! info "Printable backup"
+    The [3D build guide](../kit-viewer/index.md) is the main guide. It starts at the step [Finish and test every board first](../kit-viewer/viewer.html?step=prep).
+
 <h1 align="center">The PROVES Kit</h1>
 <h2 align="center">Assembly and Integration Guide</h2>
 

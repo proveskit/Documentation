@@ -1,5 +1,8 @@
 # Chapter 6: Structure Pre-Integration
 
+!!! info "Printable backup"
+    The [3D build guide](../kit-viewer/index.md) is the main guide. This chapter is bench work for the step [Finish and test every board first](../kit-viewer/viewer.html?step=prep).
+
 1. **Cataloging Parts**
    a. **The Structure**
       i. Measure the dimensions of each half of the anodized Main “U” structure and label them. Use calipers to measure the width of each of the two sheet metal halves.

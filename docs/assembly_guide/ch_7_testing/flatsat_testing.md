@@ -1,5 +1,8 @@
 # Flat Sat Testing
 
+!!! info "Printable backup"
+    The [3D build guide](../../kit-viewer/index.md) is the main guide. This chapter is bench work for the step [Finish and test every board first](../../kit-viewer/viewer.html?step=prep).
+
 The main objective of this test is to connect all the electronics outside of the structure, ensuring that everything is operating normally before integration. This tests the ability to power all components and get a read from all sensors. These steps assume that previous tests have been successful and that the antennas have been soldered to the Flight Computer. If these steps are not completed, please complete them before proceeding:
 
 1. **Insert Batteries**

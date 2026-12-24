@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#1c1d26">
+  <rect width="640" height="400" fill="#fff"/>
+  <g fill="none" stroke="#3f51b5" stroke-width="2.5">
+    <path d="M250 110H170M250 160H170M250 210H170M250 260H170"/>
+    <path d="M390 110H470M390 160H470M390 210H470M390 260H470"/>
+  </g>
+  <rect x="250" y="70" width="140" height="230" rx="8" fill="#e8eaf6" stroke="#3f51b5" stroke-width="2"/>
+  <g text-anchor="middle">
+    <text x="320" y="180" font-weight="700">Internal boards</text>
+    <text x="320" y="202" font-size="13" fill="#555a6e">ports by silkscreen</text>
+  </g>
+  <g fill="#f4f5fb" stroke="#9aa0b4" stroke-width="1.5">
+    <rect x="20" y="92" width="150" height="36" rx="6"/>
+    <rect x="20" y="142" width="150" height="36" rx="6"/>
+    <rect x="20" y="192" width="150" height="36" rx="6"/>
+    <rect x="20" y="242" width="150" height="36" rx="6"/>
+    <rect x="470" y="92" width="150" height="36" rx="6"/>
+    <rect x="470" y="142" width="150" height="36" rx="6"/>
+    <rect x="470" y="192" width="150" height="36" rx="6"/>
+    <rect x="470" y="242" width="150" height="36" rx="6"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="95" y="115">XY solar faces</text>
+    <text x="95" y="165">Z− solar face</text>
+    <text x="95" y="215">Antenna board</text>
+    <text x="95" y="265">Battery heater</text>
+    <text x="545" y="115">Foot switches</text>
+    <text x="545" y="165">RBF switch</text>
+    <text x="545" y="215">Burn wire</text>
+    <text x="545" y="265">Direct charge</text>
+  </g>
+  <g text-anchor="middle" font-size="12" font-weight="700" fill="#3f51b5">
+    <text x="210" y="103">5 pin</text>
+    <text x="210" y="153">5 pin</text>
+    <text x="210" y="203">12 pin</text>
+    <text x="210" y="253">2 pin</text>
+    <text x="430" y="103">2 pin</text>
+    <text x="430" y="153">2 pin</text>
+    <text x="430" y="203">2 pin</text>
+    <text x="430" y="253">2 pin</text>
+  </g>
+  <text x="320" y="36" text-anchor="middle" font-weight="700">Harness connections</text>
+  <text x="320" y="350" text-anchor="middle" font-size="13" fill="#555a6e">Schematic, not to scale. Lines show connections, not wire routes.</text>
+</svg>

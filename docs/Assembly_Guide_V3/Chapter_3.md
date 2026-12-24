@@ -1,4 +1,8 @@
 # Chapter 3: Power Stop
+
+!!! info "Printable backup"
+    The [3D build guide](../kit-viewer/index.md) is the main guide. This chapter is bench work for the step [Finish and test every board first](../kit-viewer/viewer.html?step=prep).
+
 In this chapter, the user will learn how to properly assemble the Power Stop. These go on four of the eight feet on the satellite and inhibit the satellite when it is not deployed.
 
 !!!Warning

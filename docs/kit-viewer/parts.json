@@ -142,7 +142,7 @@
     "label": "L-brackets",
     "nodes": ["Brackets_PEM_NUTS <1>", "Brackets_PEM_NUTS <2>", "Brackets_PEM_NUTS <3>", "Brackets_PEM_NUTS <4>"],
     "title": "L-Brackets",
-    "body": "Four small elbow brackets with press-in (PEM) nuts that join the two frame halves at their seam. Fasten them with M2.5x5 button head screws, not pan heads, so the solar faces sit flat over the screw heads.",
+    "body": "Four small elbow brackets with press-in (PEM) nuts that join the two frame halves at their seam. The solar faces sit over their M2.5x5 screw heads. Chapter 8 calls for button heads, the 1U structure page for pan heads: head type TBD (Michael).",
     "docs": "../assembly_guide/ch_8_integration/"
   },
   {
@@ -157,6 +157,6 @@
       "Boss-Extrude1 <1>", "Boss-Extrude1 <2>", "Boss-Extrude1 <3>", "Boss-Extrude1 <4>"
     ],
     "title": "Fasteners",
-    "body": "The screws and nuts that hold the kit together. M2.5 screws join the frame, M2 screws fasten the feet to the frame, and four long screws in the corner rails act as the plungers that press the foot switches."
+    "body": "The screws and nuts that hold the kit together. M2.5 screws join the frame. The size of the screws that fasten the feet is TBD (Michael). The four long screws in the corner rails act as the plungers that press the foot switches."
   }
 ]
