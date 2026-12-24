@@ -1,15 +1,28 @@
 // Renders one picture per build-guide step into docs/kit-viewer/print/ for the printable guide.
 // Playwright is not a dependency of these tools, so name an installed copy if it is elsewhere.
+// The viewer loads three.js from a CDN, so this needs network access.
 //
-//   python3 -m http.server 8810 --directory ../../docs &
-//   node render_steps.mjs http://localhost:8810/kit-viewer/viewer.html [/path/to/node_modules/playwright]
-import { mkdirSync, writeFileSync } from 'node:fs';
+//   npm run render-steps -- [/path/to/node_modules/playwright]
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
+import { extname } from 'node:path';
 import { readGuide, sceneHashes, viewerDir } from './guide_scenes.mjs';
 
-const [url, playwright = 'playwright'] = process.argv.slice(2);
-if (!url) throw new Error('usage: node render_steps.mjs <viewer.html URL> [playwright path]');
-const { chromium } = createRequire(import.meta.url)(playwright);
+const { chromium } = createRequire(import.meta.url)(process.argv[2] ?? 'playwright');
+
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.glb': 'model/gltf-binary' };
+const server = createServer((req, res) => {
+  try {
+    const path = new URL(req.url, 'http://local').pathname.slice(1);
+    const body = readFileSync(new URL(path, `file://${viewerDir}`));
+    res.writeHead(200, { 'content-type': types[extname(path)] ?? 'application/octet-stream' }).end(body);
+  } catch {
+    res.writeHead(404).end();
+  }
+});
+await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+const url = `http://127.0.0.1:${server.address().port}/viewer.html`;
 
 const guide = readGuide();
 const outDir = `${viewerDir}print/`;
@@ -35,4 +48,5 @@ for (const [i, { id }] of guide.entries()) {
   console.log(`rendered ${id}`);
 }
 await browser.close();
+server.close();
 writeFileSync(`${outDir}scenes.json`, `${JSON.stringify(sceneHashes(guide), null, 2)}\n`);

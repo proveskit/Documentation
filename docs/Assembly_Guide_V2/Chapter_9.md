@@ -1,5 +1,8 @@
 # Chapter 9: Final Check and Tests
 
+!!! info "Printable backup"
+    The [3D build guide](../kit-viewer/index.md) is the main guide. This chapter covers the steps [Connect the faces and run a functional test](../kit-viewer/viewer.html?step=functional-test) and [Run the final jig and electronics checks](../kit-viewer/viewer.html?step=final-check).
+
 !!!WARNING
       Not all tests are up to date
 

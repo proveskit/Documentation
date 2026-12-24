@@ -276,7 +276,8 @@ const placeMarks = () => {
     markPos.project(camera);
     const x = (markPos.x * 0.5 + 0.5) * canvas.clientWidth;
     const y = (-markPos.y * 0.5 + 0.5) * canvas.clientHeight;
-    const flip = x + m.el.offsetWidth > canvas.clientWidth;
+    // On wide screens the parts list covers the right edge, so a label flips before it reaches it.
+    const flip = x + m.el.offsetWidth > (narrow.matches ? canvas.clientWidth : $('parts').offsetLeft);
     m.el.classList.toggle('flip', flip);
     m.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(${flip ? '-100%' : 0}, -50%)`;
   }
@@ -529,20 +530,25 @@ const placeBubble = () => {
   bubble.style.top = `${bubbleAt[1]}px`;
 };
 
-// On phones the open sheet covers the bottom of the canvas, so lift the view above it.
-let viewLift = 0;
+// On phones the open sheet covers the bottom of the canvas, so lift the view above it. On
+// wide screens the build panel covers the left, so slide the view clear of it.
+const viewShift = new THREE.Vector2();
 const liftView = () => {
   const sheet = narrow.matches ? [bubble, $('parts'), guidePanel].find((el) => el.classList.contains('open')) : null;
-  const target = sheet ? sheet.offsetHeight / 2 : 0;
-  if (Math.abs(target - viewLift) < 0.5) {
-    if (viewLift === target) return;
-    viewLift = target;
+  const beside = !narrow.matches && guidePanel.classList.contains('open');
+  const target = new THREE.Vector2(
+    beside ? -Math.max(0, guidePanel.offsetWidth - $('parts').offsetWidth) / 2 : 0,
+    sheet ? sheet.offsetHeight / 2 : 0,
+  );
+  if (viewShift.distanceTo(target) < 0.5) {
+    if (viewShift.equals(target)) return;
+    viewShift.copy(target);
   } else {
-    viewLift += (target - viewLift) * (reducedMotion.matches ? 1 : 0.25);
+    viewShift.lerp(target, reducedMotion.matches ? 1 : 0.25);
   }
   const w = canvas.clientWidth;
   const h = canvas.clientHeight;
-  if (viewLift) camera.setViewOffset(w, h, 0, viewLift, w, h);
+  if (viewShift.lengthSq()) camera.setViewOffset(w, h, viewShift.x, viewShift.y, w, h);
   else camera.clearViewOffset();
 };
 
@@ -729,7 +735,7 @@ const stepContent = (step) => [
   ...(step.warnings ?? []).map((w) => node('p', `callout ${w.level}`, node('b', '', w.level), node('span', '', ...rich(w.text)))),
   listOf('ol', 'do', step.do),
   step.tools && section('Tools', listOf('ul', 'chips', step.tools)),
-  step.fasteners && section('Fasteners', tableOf(['Fastener', 'Size', 'Qty', 'Where'], step.fasteners.map((f) => [f.name, f.size, f.qty, f.where]))),
+  step.fasteners && section('Fasteners', tableOf(['Fastener', 'Size', 'Qty', 'Torque', 'Where'], step.fasteners.map((f) => [f.name, f.size, f.qty, f.torque ?? '', f.where]))),
   step.table && section(step.table.caption, tableOf(step.table.columns, step.table.rows)),
   step.figures && node('div', 'figures', ...step.figures.map(figureOf)),
   step.gap && node('p', 'gap', step.gap),

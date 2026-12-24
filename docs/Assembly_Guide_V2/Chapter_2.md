@@ -1,4 +1,8 @@
 # Chapter 2: Feet and Heater Assembly 
+
+!!! info "Printable backup"
+    The [3D build guide](../kit-viewer/index.md) is the main guide. This chapter is bench work for the step [Finish and test every board first](../kit-viewer/viewer.html?step=prep).
+
 In this chapter the user will learn the steps to assemble a foot switch. A minimum of two will be needed for any space application, but four switches would be recommended to increase redundancy.
 
 !!! Warning

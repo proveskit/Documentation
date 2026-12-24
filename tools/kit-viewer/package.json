@@ -5,6 +5,8 @@
   "scripts": {
     "build-glb": "node build_kit_glb.mjs",
     "build-printable": "node build_printable.mjs",
+    "crop-figures": "node crop_figures.mjs",
+    "render-steps": "node render_steps.mjs",
     "check": "node check_kit_parts.mjs && node build_printable.mjs --check"
   },
   "devDependencies": {

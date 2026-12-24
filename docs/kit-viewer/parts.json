@@ -142,7 +142,7 @@
     "label": "L-brackets",
     "nodes": ["Brackets_PEM_NUTS <1>", "Brackets_PEM_NUTS <2>", "Brackets_PEM_NUTS <3>", "Brackets_PEM_NUTS <4>"],
     "title": "L-Brackets",
-    "body": "Four small elbow brackets with press-in (PEM) nuts that join the two frame halves at their seam. Fasten them with M2.5x5 button head screws, not pan heads, so the solar faces sit flat over the screw heads.",
+    "body": "Four small elbow brackets with press-in (PEM) nuts that join the two frame halves at their seam. The solar faces sit over their M2.5x5 screw heads. Chapter 8 calls for button heads, the 1U structure page for pan heads: head type TBD (Michael).",
     "docs": "../assembly_guide/ch_8_integration/"
   },
   {

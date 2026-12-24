@@ -23,8 +23,17 @@ const cell = (c) => (c.href ? `[${text(c.text)}](${source(c.href)})` : text(c));
 const row = (cells) => `| ${cells.join(' | ')} |`;
 const table = (columns, rows) => [row(columns), row(columns.map(() => '---')), ...rows.map((r) => row(r.map(cell)))].join('\n');
 const block = (className, ...body) => [`<div class="${className}" markdown>`, ...body, '</div>'].join('\n\n');
-// A mark only repeats a fact from the step's text, so it does not count again.
-const tbdCount = (step) => JSON.stringify({ ...step, marks: [] }).split(TBD).length - 1;
+// Every open fact in a step, named so it reads alone. A mark only repeats one, so it is skipped.
+const cellText = (c) => c.text ?? c;
+const openItems = (step) => [...new Set([
+  ...[...step.do, ...(step.tools ?? []), ...(step.warnings ?? []).map((w) => w.text), ...step.check].filter((t) => t.includes(TBD)),
+  ...(step.fasteners ?? []).flatMap((f) => {
+    const [kind, ...rest] = f.name.split(', ');
+    return ['name', 'size', 'qty', 'torque'].filter((k) => f[k]?.includes(TBD))
+      .map((k) => `${f.where}, ${kind.toLowerCase()}: ${k === 'name' ? rest.at(-1).replace(TBD, '').trim() : k}`);
+  }),
+  ...(step.table?.rows ?? []).flatMap((r) => r.flatMap((c, n) => (cellText(c).includes(TBD) ? [`${cellText(r[0])} ${step.table.columns[n].toLowerCase()}`] : []))),
+])];
 
 const stepSection = (step, i) => block('kg-step',
   `## ${i + 1}. ${text(step.title)} { #${step.id} }`,
@@ -36,7 +45,7 @@ const stepSection = (step, i) => block('kg-step',
       step.do.map((d, n) => `${n + 1}. ${text(d)}`).join('\n'))),
   block('kg-tables',
     step.tools ? block('kg-table', table(['Tools'], step.tools.map((t) => [t]))) : '',
-    step.fasteners ? block('kg-table', table(['Fastener', 'Size', 'Qty', 'Where'], step.fasteners.map((f) => [f.name, f.size, f.qty, f.where]))) : '',
+    step.fasteners ? block('kg-table', table(['Fastener', 'Size', 'Qty', 'Torque', 'Where'], step.fasteners.map((f) => [f.name, f.size, f.qty, f.torque ?? '', f.where]))) : '',
     step.table ? block('kg-table', `**${text(step.table.caption)}**`, table(step.table.columns, step.table.rows)) : ''),
   step.figures ? block('kg-figures', ...step.figures.map((f) => block('kg-figure', `![${text(f.caption)}](${f.src})`, `**${f.kind}.** ${text(f.caption)}`))) : '',
   block('kg-check', '**Check before moving on**', step.check.map((c) => `- ${text(c)}`).join('\n'), '<p class="kg-sign">Initials ________ &nbsp; Date ____________</p>'),
@@ -50,11 +59,17 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <p class="kg-screen"><button type="button" class="md-button md-button--primary" onclick="window.print()">Print</button></p>
 
-${table(['#', 'Step', 'Phase', 'Open facts'], guide.map((s, i) => [String(i + 1), `[${text(s.title)}](#${s.id})`, s.optional ? `${s.phase}, optional` : s.phase, tbdCount(s) ? `${tbdCount(s)} TBD` : '']))}
+${table(['#', 'Step', 'Phase', 'Open facts'], guide.map((s, i) => [String(i + 1), `[${text(s.title)}](#${s.id})`, s.optional ? `${s.phase}, optional` : s.phase, openItems(s).length ? `[${openItems(s).length} TBD](#open-items)` : '']))}
 
 ${text(TBD)} marks a fact that the sources leave out or disagree on. Ask before you guess.
 
 ${guide.map(stepSection).join('\n\n')}
+
+## Open items { #open-items }
+
+Every ${text(TBD)} in the guide, by the step it blocks.
+
+${table(['Step', 'Open item'], guide.flatMap((s, i) => openItems(s).map((item) => [`[${i + 1}. ${text(s.title)}](#${s.id})`, item])))}
 `.replace(/\n{3,}/g, '\n\n');
 
 if (process.argv.includes('--check')) {

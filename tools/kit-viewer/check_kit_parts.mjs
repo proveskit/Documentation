@@ -1,7 +1,8 @@
 // Fails when docs/kit-viewer/parts.json names a node that kit.glb lacks,
 // when two parts claim the same node, when a guide.json step is incomplete or
 // names a part, node or figure that does not exist, or when a docs page links
-// to a guide step that does not exist.
+// to a guide step that does not exist. The M2.5 torque limit must sit on every M2.5 fastener
+// and nowhere else, because no source gives it for any other size.
 //
 //   node check_kit_parts.mjs [kit.glb] [parts.json] [guide.json]
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -37,6 +38,7 @@ for (const part of parts) {
 }
 
 const guide = JSON.parse(readFileSync(guidePath, 'utf8'));
+const M25_TORQUE = '0.59 N·m (5.22 in-lb) max';
 const guideDir = dirname(guidePath);
 const stepIds = new Set();
 guide.forEach((step, i) => {
@@ -48,7 +50,11 @@ guide.forEach((step, i) => {
   stepIds.add(step.id);
   for (const f of step.fasteners ?? []) {
     if (!f.name || !f.size || !f.qty || !f.where) errors.push(`${where}: fastener "${f.name}" needs name, size, qty and where; write TBD (Michael) for an unknown`);
+    const m25 = /^M2\.5(x\d+)?$/.test(f.size);
+    if (m25 !== (f.torque === M25_TORQUE)) errors.push(`${where}: "${f.name}" is ${f.size}, so its torque must ${m25 ? 'be' : 'not be'} "${M25_TORQUE}"`);
   }
+  const stray = JSON.stringify({ ...step, fasteners: step.fasteners?.map(({ torque, ...f }) => f) });
+  if (stray.includes('0.59')) errors.push(`${where}: 0.59 N·m appears outside a fastener torque; put it on the M2.5 fastener rows only`);
   for (const w of step.warnings ?? []) {
     if (!['warning', 'caution'].includes(w.level) || !w.text) errors.push(`${where}: a warning needs text and a level of warning or caution`);
   }
@@ -78,7 +84,7 @@ for (const page of readdirSync(docsDir, { recursive: true }).filter((f) => f.end
   }
 }
 
-const unclaimed =gltf.nodes.filter((n) => n.mesh !== undefined && !owner.has(n.name)).map((n) => n.name);
+const unclaimed = gltf.nodes.filter((n) => n.mesh !== undefined && !owner.has(n.name)).map((n) => n.name);
 console.log(`${guide.length} guide steps, ${stepLinks} docs links to them; ${parts.length} parts cover ${owner.size} of ${nodeNames.size} nodes; ${unclaimed.length} mesh nodes unannotated`);
 if (errors.length) {
   console.error(errors.join('\n'));

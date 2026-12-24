@@ -8,21 +8,21 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 | # | Step | Phase | Open facts |
 | --- | --- | --- | --- |
-| 1 | [Finish and test every board first](#prep) | Prep |  |
-| 2 | [Attach card brackets to the internal boards](#card-brackets) | Structure | 1 TBD |
-| 3 | [Square the brackets in one frame half](#square-brackets) | Structure | 1 TBD |
-| 4 | [Install the feet](#feet) | Structure | 7 TBD |
-| 5 | [Install the L-brackets](#l-brackets) | Structure | 2 TBD |
-| 6 | [Mount the boards in the frame half](#boards) | Structure | 1 TBD |
+| 1 | [Finish and test every board first](#prep) | Prep | [1 TBD](#open-items) |
+| 2 | [Attach card brackets to the internal boards](#card-brackets) | Structure | [1 TBD](#open-items) |
+| 3 | [Square the brackets in one frame half](#square-brackets) | Structure | [1 TBD](#open-items) |
+| 4 | [Install the feet](#feet) | Structure | [8 TBD](#open-items) |
+| 5 | [Install the L-brackets](#l-brackets) | Structure | [4 TBD](#open-items) |
+| 6 | [Mount the boards in the frame half](#boards) | Structure | [1 TBD](#open-items) |
 | 7 | [Add the thermocouple and thermal blanket](#thermal) | Structure, optional |  |
-| 8 | [Install and route the wire harnesses](#harness) | Wiring | 2 TBD |
-| 9 | [Install the other frame half](#second-half) | Structure | 3 TBD |
-| 10 | [Square the frame in the assembly jig](#jig) | Structure | 2 TBD |
-| 11 | [Connect the faces and run a functional test](#functional-test) | Wiring | 4 TBD |
-| 12 | [Close out with the Z boards](#z-faces) | Close out | 2 TBD |
-| 13 | [Close out with the XY boards](#xy-faces) | Close out | 3 TBD |
-| 14 | [Tie down the antennas](#tie-down) | Close out | 1 TBD |
-| 15 | [Run the final jig and electronics checks](#final-check) | Close out | 1 TBD |
+| 8 | [Install and route the wire harnesses](#harness) | Wiring | [2 TBD](#open-items) |
+| 9 | [Install the other frame half](#second-half) | Structure | [4 TBD](#open-items) |
+| 10 | [Square the frame in the assembly jig](#jig) | Structure | [3 TBD](#open-items) |
+| 11 | [Connect the faces and run a functional test](#functional-test) | Wiring | [5 TBD](#open-items) |
+| 12 | [Close out with the Z boards](#z-faces) | Close out | [3 TBD](#open-items) |
+| 13 | [Close out with the XY boards](#xy-faces) | Close out | [4 TBD](#open-items) |
+| 14 | [Tie down the antennas](#tie-down) | Close out | [3 TBD](#open-items) |
+| 15 | [Run the final jig and electronics checks](#final-check) | Close out | [1 TBD](#open-items) |
 
 <mark class="kg-tbd">TBD (Michael)</mark> marks a fact that the sources leave out or disagree on. Ask before you guess.
 
@@ -42,9 +42,9 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <div class="kg-do" markdown>
 
-<p class="kg-callout kg-caution"><b>caution</b> <span>Wear gloves and work in a ventilated area when you solder.</span></p>
+<p class="kg-callout kg-caution"><b>caution</b> <span>Wear gloves when you apply solder paste. It contains lead (ch 3).</span></p>
 
-<p class="kg-callout kg-caution"><b>caution</b> <span>Test the solar board sensors before the cells go on. Rework heat damages the cells.</span></p>
+<p class="kg-callout kg-caution"><b>caution</b> <span>Test the solar board sensors before the cells go on. Reworking a sensor with heat damages the cells (ch 3).</span></p>
 
 1. Finish each bench job in the table. The 3D guide starts when all six are ready.
 2. Break the tabs off every board.
@@ -62,7 +62,7 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 | Soldering and test tools: Chapter 0 list |
 | Multimeter |
 | Calipers |
-| USB-C cable (older flight controllers: Micro-B) |
+| USB cable, Micro-B (ch 0) or USB-C (V3 ch 1): <mark class="kg-tbd">TBD (Michael)</mark> |
 
 </div>
 
@@ -87,7 +87,7 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <div class="kg-figure" markdown>
 
-![A battery board with one edge tab broken off and one still on.](figures/board-tabs.jpg)
+![A battery board with one edge tab broken off and one still on.](../Assembly_Guide_V3/images/6.1removetabs.png)
 
 **Photo.** A battery board with one edge tab broken off and one still on.
 
@@ -128,8 +128,6 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <div class="kg-do" markdown>
 
-<p class="kg-callout kg-warning"><b>warning</b> <span>M2.5 torque limit: 0.59 N·m (5.22 in-lb).</span></p>
-
 1. Screw two card brackets to each internal board: the flight controller, the battery board and any payload board.
 2. On the battery board, put the brackets on the component side, opposite the cells.
 3. Leave the screws snug, not tight. You square the brackets in the next step.
@@ -144,15 +142,15 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 | Tools |
 | --- |
-| T8 Torx driver |
+| T8 Torx driver (1U structure page) |
 
 </div>
 
 <div class="kg-table" markdown>
 
-| Fastener | Size | Qty | Where |
-| --- | --- | --- | --- |
-| Pan head screw, stainless | M2.5x5 | <mark class="kg-tbd">TBD (Michael)</mark> | Bracket to board |
+| Fastener | Size | Qty | Torque | Where |
+| --- | --- | --- | --- | --- |
+| Pan head screw, stainless | M2.5x5 | <mark class="kg-tbd">TBD (Michael)</mark> | 0.59 N·m (5.22 in-lb) max | Bracket to board |
 
 </div>
 
@@ -201,8 +199,6 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <div class="kg-do" markdown>
 
-<p class="kg-callout kg-warning"><b>warning</b> <span>M2.5 torque limit: 0.59 N·m (5.22 in-lb).</span></p>
-
 1. Loosen the board-to-bracket screws.
 2. Mount the board in one frame half, so the frame pulls the brackets out to their full extent.
 3. Tighten the board-to-bracket screws, then take the board back out.
@@ -218,15 +214,15 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 | Tools |
 | --- |
-| T8 Torx driver |
+| T8 Torx driver (1U structure page) |
 
 </div>
 
 <div class="kg-table" markdown>
 
-| Fastener | Size | Qty | Where |
-| --- | --- | --- | --- |
-| Pan head screw, stainless | M2.5x5 | <mark class="kg-tbd">TBD (Michael)</mark> | Bracket to frame, temporary |
+| Fastener | Size | Qty | Torque | Where |
+| --- | --- | --- | --- | --- |
+| Pan head screw, stainless | M2.5x5 | <mark class="kg-tbd">TBD (Michael)</mark> | 0.59 N·m (5.22 in-lb) max | Bracket to frame, temporary |
 
 </div>
 
@@ -265,8 +261,6 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <div class="kg-do" markdown>
 
-<p class="kg-callout kg-warning"><b>warning</b> <span>Foot screw torque: <mark class="kg-tbd">TBD (Michael)</mark>. The 0.59 N·m limit is for M2.5 only.</span></p>
-
 1. Seat the lock nuts in the pockets of each foot, with the nylon side facing into the satellite.
 2. Put the feet with switches on diagonally opposite corners.
 3. Press down on the top of the foot and press it against the frame while you drive the screws.
@@ -289,21 +283,23 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <div class="kg-table" markdown>
 
-| Fastener | Size | Qty | Where |
-| --- | --- | --- | --- |
-| Foot screw | <mark class="kg-tbd">TBD (Michael)</mark> | <mark class="kg-tbd">TBD (Michael)</mark> | Foot to frame |
-| Lock nut, nylon insert | <mark class="kg-tbd">TBD (Michael)</mark> | <mark class="kg-tbd">TBD (Michael)</mark> | Foot pocket |
+| Fastener | Size | Qty | Torque | Where |
+| --- | --- | --- | --- | --- |
+| Foot screw | <mark class="kg-tbd">TBD (Michael)</mark> | <mark class="kg-tbd">TBD (Michael)</mark> | <mark class="kg-tbd">TBD (Michael)</mark> | Foot to frame |
+| Lock nut, nylon insert | <mark class="kg-tbd">TBD (Michael)</mark> | <mark class="kg-tbd">TBD (Michael)</mark> |  | Foot pocket |
 
 </div>
 
 <div class="kg-table" markdown>
 
-**Feet**
+**The sources disagree on the foot screws and the switch feet. There are 8 feet (V3 ch 3).**
 
-| Item | Qty |
-| --- | --- |
-| Feet, all types | 8 |
-| Feet with a switch | <mark class="kg-tbd">TBD (Michael)</mark> |
+| Source | Foot screw | Switch feet |
+| --- | --- | --- |
+| [Ch 8, ch 2](../assembly_guide/ch_8_integration.md#3-integrating-satellite-feet) | M2.5x10 pan head, M2.5 lock nut | All diagonal. Make 2 to 4 (ch 2) |
+| [V3 ch 3](../Assembly_Guide_V3/Chapter_3.md) | Hex screw, 1.5 mm hex key, nylon lock nut | 4 of the 8 feet |
+| 3D guide, first version | M2 | 2, diagonal |
+| Confirmed | <mark class="kg-tbd">TBD (Michael)</mark> | <mark class="kg-tbd">TBD (Michael)</mark> |
 
 </div>
 
@@ -313,7 +309,7 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <div class="kg-figure" markdown>
 
-![Lock nuts in the foot pockets. Left: with a switch. Right: without.](figures/foot-nuts.jpg)
+![Lock nuts in the foot pockets. Left: with a switch. Right: without.](../assembly_guide/images/8-10.png)
 
 **Photo.** Lock nuts in the foot pockets. Left: with a switch. Right: without.
 
@@ -321,7 +317,7 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <div class="kg-figure" markdown>
 
-![Switch feet on diagonal corners, on an older kit with Foot 0 to 3 ports.](figures/foot-positions.jpg)
+![Switch feet on diagonal corners, on an older kit with Foot 0 to 3 ports.](../assembly_guide/images/8-9.png)
 
 **Photo.** Switch feet on diagonal corners, on an older kit with Foot 0 to 3 ports.
 
@@ -360,9 +356,7 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <div class="kg-do" markdown>
 
-<p class="kg-callout kg-warning"><b>warning</b> <span>Use button heads, not pan heads. The solar faces sit on top of these screws.</span></p>
-
-<p class="kg-callout kg-warning"><b>warning</b> <span>M2.5 torque limit: 0.59 N·m (5.22 in-lb).</span></p>
+<p class="kg-callout kg-warning"><b>warning</b> <span>The solar faces sit on top of these screw heads (ch 8).</span></p>
 
 <p class="kg-callout kg-caution"><b>caution</b> <span>Drive screws straight and level into the press-in (PEM) nuts. If a nut pops out, use a lock nut and do not overtighten it.</span></p>
 
@@ -379,15 +373,27 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 | Tools |
 | --- |
-| Button head driver: <mark class="kg-tbd">TBD (Michael)</mark> |
+| L-bracket screw driver: <mark class="kg-tbd">TBD (Michael)</mark> |
 
 </div>
 
 <div class="kg-table" markdown>
 
-| Fastener | Size | Qty | Where |
-| --- | --- | --- | --- |
-| Button head screw, stainless | M2.5x5 | <mark class="kg-tbd">TBD (Michael)</mark> | L-bracket to frame |
+| Fastener | Size | Qty | Torque | Where |
+| --- | --- | --- | --- | --- |
+| Screw, stainless, head type <mark class="kg-tbd">TBD (Michael)</mark> | M2.5x5 | <mark class="kg-tbd">TBD (Michael)</mark> | 0.59 N·m (5.22 in-lb) max | L-bracket to frame |
+
+</div>
+
+<div class="kg-table" markdown>
+
+**The sources disagree on the L-bracket screw head.**
+
+| Source | Head |
+| --- | --- |
+| [Ch 8, V3 ch 6](../assembly_guide/ch_8_integration.md#a-initial-structure-assembly) | Button head, never pan head |
+| [1U structure](../core_documentation/hardware/1U_structure.md) | T8 Torx pan head |
+| Confirmed | <mark class="kg-tbd">TBD (Michael)</mark> |
 
 </div>
 
@@ -397,7 +403,7 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 **Check before moving on**
 
-- Four L-brackets are on, all with button heads.
+- Four L-brackets are on.
 - No press-in nut has popped out.
 
 <p class="kg-sign">Initials ________ &nbsp; Date ____________</p>
@@ -428,8 +434,6 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <p class="kg-callout kg-caution"><b>caution</b> <span>Keep the two lowest holes at each corner free. They are for the feet.</span></p>
 
-<p class="kg-callout kg-warning"><b>warning</b> <span>M2.5 torque limit: 0.59 N·m (5.22 in-lb).</span></p>
-
 1. Screw each board's card brackets to the frame half at the height you want.
 2. Usual layout: flight controller at the top, battery board at the bottom, payload in the middle or on standoffs below the flight controller.
 
@@ -443,15 +447,15 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 | Tools |
 | --- |
-| T8 Torx driver |
+| T8 Torx driver (1U structure page) |
 
 </div>
 
 <div class="kg-table" markdown>
 
-| Fastener | Size | Qty | Where |
-| --- | --- | --- | --- |
-| Pan head screw, stainless | M2.5x5 | <mark class="kg-tbd">TBD (Michael)</mark> | Card bracket to frame |
+| Fastener | Size | Qty | Torque | Where |
+| --- | --- | --- | --- | --- |
+| Pan head screw, stainless | M2.5x5 | <mark class="kg-tbd">TBD (Michael)</mark> | 0.59 N·m (5.22 in-lb) max | Card bracket to frame |
 
 </div>
 
@@ -517,7 +521,7 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <div class="kg-figure" markdown>
 
-![Thermocouple on a middle cell.](figures/thermocouple.jpg)
+![Thermocouple on a middle cell.](../assembly_guide/images/8-6.jpg)
 
 **Photo.** Thermocouple on a middle cell.
 
@@ -525,7 +529,7 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <div class="kg-figure" markdown>
 
-![Blanket over the cells, ends folded back.](figures/thermal-blanket.jpg)
+![Blanket over the cells, ends folded back.](../assembly_guide/images/8-8.png)
 
 **Photo.** Blanket over the cells, ends folded back.
 
@@ -596,7 +600,7 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 | --- | --- | --- |
 | Face 0 to 3 | 5 | Solar faces on the X and Y sides |
 | Face 4 | 5 | Z− solar face |
-| Main Board | 12 | Flight controller |
+| Main Board | 12 | Antenna board (top cap) |
 | Foot 0 to 3 | 2 | Foot switches |
 | RBF Pin | 2 | Remove-before-flight switch, top cap |
 | Burn Wire | 2 | Antenna board |
@@ -620,7 +624,7 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <div class="kg-figure" markdown>
 
-![Port labels on a V2a battery board. In the V3 guide the faces and feet plug into the flight controller board instead.](figures/battery-ports.jpg)
+![Port labels on a V2a battery board. In the V3 guide the faces and feet plug into the flight controller board instead.](../assembly_guide/images/8-13.png)
 
 **Photo.** Port labels on a V2a battery board. In the V3 guide the faces and feet plug into the flight controller board instead.
 
@@ -677,17 +681,17 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 | Tools |
 | --- |
-| T8 Torx driver |
-| Button head driver: <mark class="kg-tbd">TBD (Michael)</mark> |
+| T8 Torx driver (1U structure page) |
+| L-bracket screw driver: <mark class="kg-tbd">TBD (Michael)</mark> |
 
 </div>
 
 <div class="kg-table" markdown>
 
-| Fastener | Size | Qty | Where |
-| --- | --- | --- | --- |
-| Button head screw, stainless | M2.5x5 | <mark class="kg-tbd">TBD (Michael)</mark> | L-bracket to frame |
-| Pan head screw, stainless | M2.5x5 | <mark class="kg-tbd">TBD (Michael)</mark> | Card bracket to frame |
+| Fastener | Size | Qty | Torque | Where |
+| --- | --- | --- | --- | --- |
+| Screw, stainless, head type <mark class="kg-tbd">TBD (Michael)</mark> | M2.5x5 | <mark class="kg-tbd">TBD (Michael)</mark> | 0.59 N·m (5.22 in-lb) max | L-bracket to frame |
+| Pan head screw, stainless | M2.5x5 | <mark class="kg-tbd">TBD (Michael)</mark> | 0.59 N·m (5.22 in-lb) max | Card bracket to frame |
 
 </div>
 
@@ -726,13 +730,13 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <div class="kg-do" markdown>
 
-<p class="kg-callout kg-warning"><b>warning</b> <span>M2.5 torque limit: 0.59 N·m (5.22 in-lb).</span></p>
+<p class="kg-callout kg-warning"><b>warning</b> <span>Tighten each screw to the torque in the fastener table of the step that fitted it, no more.</span></p>
 
 <p class="kg-callout kg-caution"><b>caution</b> <span>If the frame does not fit the jig, loosen the frame screws and try again. Leave the foot screws alone.</span></p>
 
 <p class="kg-callout kg-caution"><b>caution</b> <span>Take care with the L-bracket screws. Remove only one screw at a time.</span></p>
 
-1. Slide the frame back and forth through the 3D printed jig until the rails measure 100 mm x 100 mm.
+1. Slide the frame back and forth through the 3D printed jig several times to square it.
 2. Keep the frame in the jig and tighten every screw.
 3. Flight unit: take out one screw at a time, dip it in blue Loctite and put it back.
 
@@ -748,9 +752,21 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 | --- |
 | Assembly jig, STL link: <mark class="kg-tbd">TBD (Michael)</mark> |
 | Calipers |
-| T8 Torx driver |
-| Button head driver: <mark class="kg-tbd">TBD (Michael)</mark> |
+| T8 Torx driver (1U structure page) |
+| L-bracket screw driver: <mark class="kg-tbd">TBD (Michael)</mark> |
 | Blue Loctite (flight units) |
+
+</div>
+
+<div class="kg-table" markdown>
+
+**The sources disagree on the size to square to.**
+
+| Source | Size |
+| --- | --- |
+| 3D guide, first version | Rails measure 100 mm x 100 mm |
+| [Ch 6](../assembly_guide/ch_6_structure.md) | Each half about 99.77 mm nominal, varies with bends and anodizing |
+| Confirmed | <mark class="kg-tbd">TBD (Michael)</mark> |
 
 </div>
 
@@ -760,7 +776,7 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <div class="kg-figure" markdown>
 
-![A frame standing in the 3D printed jig.](figures/jig.jpg)
+![A frame standing in the 3D printed jig.](../assembly_guide/images/8-12.png)
 
 **Photo.** A frame standing in the 3D printed jig.
 
@@ -803,14 +819,16 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <p class="kg-callout kg-warning"><b>warning</b> <span>Fit both antennas before you power on. The radio must never transmit without them.</span></p>
 
+<p class="kg-callout kg-warning"><b>warning</b> <span>Which test signs off this step: <mark class="kg-tbd">TBD (Michael)</mark>. Ch 9 runs the CircuitPython import flatsattest over Micro USB. The full-kit quick start reads the GDS Channels tab.</span></p>
+
 <p class="kg-callout kg-caution"><b>caution</b> <span>Put the RBF jumper in and disconnect the batteries before you unplug a solar face.</span></p>
 
-<p class="kg-callout kg-caution"><b>caution</b> <span>No serial port? Probe the 3.3 V pin and check that no foot switch is pressed.</span></p>
+<p class="kg-callout kg-caution"><b>caution</b> <span>No serial port? Probe the 3.3 V pin and check that no foot switch is pressed (ch 9).</span></p>
 
 1. Find each face's direction with the axis diagram on the antenna board.
 2. Plug in the four XY solar faces, the Z− face and the antenna board. Do not screw them down.
 3. Stand the kit so that no foot switch is pressed.
-4. Connect USB-C to FC USB on the antenna board, pull the RBF jumper, and start the ground software (GDS).
+4. Full-kit quick start: connect USB-C to FC USB on the antenna board, pull the RBF jumper, and start the ground software (GDS).
 
 </div>
 
@@ -848,7 +866,7 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <div class="kg-figure" markdown>
 
-![The axis diagram, right of center on an older top cap.](figures/orientation.jpg)
+![The axis diagram, right of center on an older top cap.](../assembly_guide/images/8-15.png)
 
 **Photo.** The axis diagram, right of center on an older top cap.
 
@@ -861,7 +879,7 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 **Check before moving on**
 
 - A serial port appears on the computer.
-- The GDS Channels tab shows battery voltage, face temperatures and light levels.
+- Quick start: the GDS Channels tab shows battery voltage, face temperatures and light levels.
 
 <p class="kg-sign">Initials ________ &nbsp; Date ____________</p>
 
@@ -887,8 +905,6 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <div class="kg-do" markdown>
 
-<p class="kg-callout kg-warning"><b>warning</b> <span>M2.5 torque limit: 0.59 N·m (5.22 in-lb).</span></p>
-
 1. If you fitted a thermocouple, screw its wires into the terminal on the Z− face.
 2. Screw on the Z− solar face at the bottom.
 3. Screw on the antenna board at the top. The two Z boards hold the frame square while you fit the sides.
@@ -903,17 +919,17 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 | Tools |
 | --- |
-| T8 Torx driver |
+| T8 Torx driver (1U structure page) |
 | Screwdriver for the thermocouple terminal |
 
 </div>
 
 <div class="kg-table" markdown>
 
-| Fastener | Size | Qty | Where |
-| --- | --- | --- | --- |
-| Pan head screw, stainless | M2.5x5 | <mark class="kg-tbd">TBD (Michael)</mark> | Z− face to frame |
-| Antenna board screw | <mark class="kg-tbd">TBD (Michael)</mark> | 4 | Antenna board to frame |
+| Fastener | Size | Qty | Torque | Where |
+| --- | --- | --- | --- | --- |
+| Pan head screw, stainless | M2.5x5 | <mark class="kg-tbd">TBD (Michael)</mark> | 0.59 N·m (5.22 in-lb) max | Z− face to frame |
+| Antenna board screw | <mark class="kg-tbd">TBD (Michael)</mark> | 4 (full-kit quick start) | <mark class="kg-tbd">TBD (Michael)</mark> | Antenna board to frame |
 
 </div>
 
@@ -934,7 +950,7 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <div class="kg-figure" markdown>
 
-![Inner side of the Z− face: Face 4 connector and thermocouple terminal.](figures/thermocouple-terminal.jpg)
+![Inner side of the Z− face: Face 4 connector and thermocouple terminal.](../assembly_guide/images/8-18.png)
 
 **Photo.** Inner side of the Z− face: Face 4 connector and thermocouple terminal.
 
@@ -974,9 +990,9 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <div class="kg-do" markdown>
 
-<p class="kg-callout kg-warning"><b>warning</b> <span>M2.5 torque limit: 0.59 N·m (5.22 in-lb).</span></p>
+<p class="kg-callout kg-caution"><b>caution</b> <span>V3 ch 6 says the antenna board USB-C does not work, so you take a face off to program the kit. The full-kit quick start uses FC USB on the antenna board for data. Which holds for your kit: <mark class="kg-tbd">TBD (Michael)</mark>.</span></p>
 
-<p class="kg-callout kg-caution"><b>caution</b> <span>A face that rocks is sitting on a wire or on a pan head screw. Take it off and look.</span></p>
+<p class="kg-callout kg-caution"><b>caution</b> <span>Wires outside the side cutouts stop a face sitting flush (ch 8).</span></p>
 
 1. Tuck each harness into the side cutouts.
 2. Screw the four XY solar faces onto the sides.
@@ -997,9 +1013,9 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <div class="kg-table" markdown>
 
-| Fastener | Size | Qty | Where |
-| --- | --- | --- | --- |
-| Face screw, stainless, head type <mark class="kg-tbd">TBD (Michael)</mark> | M2.5x5 | <mark class="kg-tbd">TBD (Michael)</mark> | XY face to frame |
+| Fastener | Size | Qty | Torque | Where |
+| --- | --- | --- | --- | --- |
+| Face screw, stainless, head type <mark class="kg-tbd">TBD (Michael)</mark> | M2.5x5 | <mark class="kg-tbd">TBD (Michael)</mark> | 0.59 N·m (5.22 in-lb) max | XY face to frame |
 
 </div>
 
@@ -1038,14 +1054,12 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <div class="kg-do" markdown>
 
-<p class="kg-callout kg-caution"><b>caution</b> <span>The antennas are spring steel. Hold them until both knots are tied.</span></p>
-
-<p class="kg-callout kg-caution"><b>caution</b> <span>Keep the line out of the gaps between solar cells.</span></p>
+<p class="kg-callout kg-caution"><b>caution</b> <span>The antennas are spring steel (3D viewer parts notes). Hold them until both knots are tied.</span></p>
 
 1. Fold both antennas around the kit.
 2. Tie the line to the end of one antenna.
-3. Lead it over the antenna board and loop it once around the burn resistor.
-4. Tie the other end to the end of the second antenna.
+3. Lead the line across the burn resistor by the path in the table.
+4. Tie off the other end.
 
 </div>
 
@@ -1057,8 +1071,21 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 | Tools |
 | --- |
-| Berkley FireLine fishing line, length and rating: <mark class="kg-tbd">TBD (Michael)</mark> |
+| Line, type, length and rating: <mark class="kg-tbd">TBD (Michael)</mark> |
 | Scissors |
+
+</div>
+
+<div class="kg-table" markdown>
+
+**The sources disagree on the line and its path.**
+
+| Source | Line | Path |
+| --- | --- | --- |
+| [Ch 8](../assembly_guide/ch_8_integration.md#7-final-steps) | Fishing line, a long length | Wrap around the satellite, weaving across the burn wire |
+| [V3 ch 5](../Assembly_Guide_V3/Chapter_5.md#testing-the-burnwire-circuit) | Fishing line | Tied to the burn resistor |
+| 3D viewer parts notes | Berkley FireLine | One loop around the burn resistor, then to the end of the other antenna |
+| Confirmed | <mark class="kg-tbd">TBD (Michael)</mark> | <mark class="kg-tbd">TBD (Michael)</mark> |
 
 </div>
 
@@ -1068,17 +1095,17 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <div class="kg-figure" markdown>
 
-![Line path across the burn resistor. Not to scale.](figures/tie-down.svg)
+![The 3D viewer parts notes path: one loop around the burn resistor. Not to scale.](figures/tie-down.svg)
 
-**Schematic.** Line path across the burn resistor. Not to scale.
+**Schematic.** The 3D viewer parts notes path: one loop around the burn resistor. Not to scale.
 
 </div>
 
 <div class="kg-figure" markdown>
 
-![Antennas tied down on an older kit with a nichrome burn wire.](figures/tie-down.jpg)
+![The chapter 8 path, on an older kit with a nichrome burn wire.](../assembly_guide/images/8-19.jpg)
 
-**Photo.** Antennas tied down on an older kit with a nichrome burn wire.
+**Photo.** The chapter 8 path, on an older kit with a nichrome burn wire.
 
 </div>
 
@@ -1117,7 +1144,7 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 
 <div class="kg-do" markdown>
 
-<p class="kg-callout kg-warning"><b>warning</b> <span>Do not run a burn test now. It cuts the tie-down line.</span></p>
+<p class="kg-callout kg-warning"><b>warning</b> <span>Do not run a burn test now. It melts the tie-down line.</span></p>
 
 1. Slide the finished kit through the jig once more.
 2. Repeat the functional test with everything screwed down.
@@ -1158,7 +1185,7 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 **Check before moving on**
 
 - The kit slides through the jig without force.
-- Telemetry matches the first functional test.
+- The functional test passes again.
 
 <p class="kg-sign">Initials ________ &nbsp; Date ____________</p>
 
@@ -1167,3 +1194,51 @@ Paper backup of the [3D build guide](index.md) for clean rooms and offline bench
 <p class="kg-screen" markdown>[Open this step in 3D](viewer.html?step=final-check) · [Full procedure](../assembly_guide/ch_9_final_tests.md)</p>
 
 </div>
+
+## Open items { #open-items }
+
+Every <mark class="kg-tbd">TBD (Michael)</mark> in the guide, by the step it blocks.
+
+| Step | Open item |
+| --- | --- |
+| [1. Finish and test every board first](#prep) | USB cable, Micro-B (ch 0) or USB-C (V3 ch 1): <mark class="kg-tbd">TBD (Michael)</mark> |
+| [2. Attach card brackets to the internal boards](#card-brackets) | Bracket to board, pan head screw: qty |
+| [3. Square the brackets in one frame half](#square-brackets) | Bracket to frame, temporary, pan head screw: qty |
+| [4. Install the feet](#feet) | Foot screw driver: <mark class="kg-tbd">TBD (Michael)</mark> |
+| [4. Install the feet](#feet) | Foot to frame, foot screw: size |
+| [4. Install the feet](#feet) | Foot to frame, foot screw: qty |
+| [4. Install the feet](#feet) | Foot to frame, foot screw: torque |
+| [4. Install the feet](#feet) | Foot pocket, lock nut: size |
+| [4. Install the feet](#feet) | Foot pocket, lock nut: qty |
+| [4. Install the feet](#feet) | Confirmed foot screw |
+| [4. Install the feet](#feet) | Confirmed switch feet |
+| [5. Install the L-brackets](#l-brackets) | L-bracket screw driver: <mark class="kg-tbd">TBD (Michael)</mark> |
+| [5. Install the L-brackets](#l-brackets) | L-bracket to frame, screw: head type |
+| [5. Install the L-brackets](#l-brackets) | L-bracket to frame, screw: qty |
+| [5. Install the L-brackets](#l-brackets) | Confirmed head |
+| [6. Mount the boards in the frame half](#boards) | Card bracket to frame, pan head screw: qty |
+| [8. Install and route the wire harnesses](#harness) | Direct Charge far end |
+| [8. Install and route the wire harnesses](#harness) | Wire routes and tie points far end |
+| [9. Install the other frame half](#second-half) | L-bracket screw driver: <mark class="kg-tbd">TBD (Michael)</mark> |
+| [9. Install the other frame half](#second-half) | L-bracket to frame, screw: head type |
+| [9. Install the other frame half](#second-half) | L-bracket to frame, screw: qty |
+| [9. Install the other frame half](#second-half) | Card bracket to frame, pan head screw: qty |
+| [10. Square the frame in the assembly jig](#jig) | Assembly jig, STL link: <mark class="kg-tbd">TBD (Michael)</mark> |
+| [10. Square the frame in the assembly jig](#jig) | L-bracket screw driver: <mark class="kg-tbd">TBD (Michael)</mark> |
+| [10. Square the frame in the assembly jig](#jig) | Confirmed size |
+| [11. Connect the faces and run a functional test](#functional-test) | Which test signs off this step: <mark class="kg-tbd">TBD (Michael)</mark>. Ch 9 runs the CircuitPython import flatsattest over Micro USB. The full-kit quick start reads the GDS Channels tab. |
+| [11. Connect the faces and run a functional test](#functional-test) | Face 0 face |
+| [11. Connect the faces and run a functional test](#functional-test) | Face 1 face |
+| [11. Connect the faces and run a functional test](#functional-test) | Face 2 face |
+| [11. Connect the faces and run a functional test](#functional-test) | Face 3 face |
+| [12. Close out with the Z boards](#z-faces) | Z− face to frame, pan head screw: qty |
+| [12. Close out with the Z boards](#z-faces) | Antenna board to frame, antenna board screw: size |
+| [12. Close out with the Z boards](#z-faces) | Antenna board to frame, antenna board screw: torque |
+| [13. Close out with the XY boards](#xy-faces) | Face screw driver: <mark class="kg-tbd">TBD (Michael)</mark> |
+| [13. Close out with the XY boards](#xy-faces) | V3 ch 6 says the antenna board USB-C does not work, so you take a face off to program the kit. The full-kit quick start uses FC USB on the antenna board for data. Which holds for your kit: <mark class="kg-tbd">TBD (Michael)</mark>. |
+| [13. Close out with the XY boards](#xy-faces) | XY face to frame, face screw: head type |
+| [13. Close out with the XY boards](#xy-faces) | XY face to frame, face screw: qty |
+| [14. Tie down the antennas](#tie-down) | Line, type, length and rating: <mark class="kg-tbd">TBD (Michael)</mark> |
+| [14. Tie down the antennas](#tie-down) | Confirmed line |
+| [14. Tie down the antennas](#tie-down) | Confirmed path |
+| [15. Run the final jig and electronics checks](#final-check) | Assembly jig, STL link: <mark class="kg-tbd">TBD (Michael)</mark> |

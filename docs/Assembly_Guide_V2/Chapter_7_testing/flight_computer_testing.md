@@ -1,5 +1,8 @@
 # Flight Computer Testing
 
+!!! info "Printable backup"
+    The [3D build guide](../../kit-viewer/index.md) is the main guide. This chapter is bench work for the step [Finish and test every board first](../../kit-viewer/viewer.html?step=prep).
+
 The main goal of testing the Flight Computer is ensuring that the board receives power and that the board is loaded with the correct firmware. Follow these steps to test the Flight Computer:
 
 1. **Jump J? on the Flight Computer**
